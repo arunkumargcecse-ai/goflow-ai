@@ -10,8 +10,17 @@ RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg \
 WORKDIR /app
 COPY requirements.txt ./requirements.txt
 RUN pip install --no-cache-dir -r requirements.txt
-COPY main.py ./main.py
-RUN mkdir -p /var/data
+
+# The Studio router imports the generation, ComfyUI, workflow, character,
+# reference-analysis and rendering modules. Copy the complete runtime package,
+# not only main.py, or the production container fails during application import.
+COPY *.py ./
+COPY workflows/ ./workflows/
+
+RUN mkdir -p /var/data && chown -R 10001:10001 /var/data
+USER 10001:10001
 
 EXPOSE 10000
+HEALTHCHECK --interval=30s --timeout=5s --start-period=25s --retries=3 \
+  CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:10000/health', timeout=3)"
 CMD ["sh", "-c", "uvicorn main:app --host 0.0.0.0 --port ${PORT:-10000}"]
