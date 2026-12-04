@@ -55,7 +55,7 @@ jobs:
           parser.close()
           assert "<!doctype html>" in html.lower(), "Missing HTML5 doctype"
           assert parser.scripts, "No inline JavaScript found"
-          Path("/tmp/goflow-inline.js").write_text("\n".join(parser.scripts), encoding="utf-8")
+          Path("/tmp/goflow-inline.js").write_text("\\n".join(parser.scripts), encoding="utf-8")
           print(f"HTML parsed; extracted {len(parser.scripts)} inline script block(s)")
           PY
           node --check /tmp/goflow-inline.js
@@ -72,7 +72,6 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-      # Keep registry fixtures and installed app manifests covered by the full backend suite.
       - name: Compile backend and run unit tests
         working-directory: backend
         run: |
@@ -128,3 +127,39 @@ jobs:
         working-directory: backend
         run: python smoke_render.py && python smoke_studio_composer.py && python -m unittest -v test_creator_studio_e2e
 
+  backend-container-smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build production API image
+        run: docker build -t goflow-api:test ./backend
+      - name: Start production API container
+        run: docker run -d --name goflow-api-test -p 10000:10000 -e GOFLOW_DATA_DIR=/var/data goflow-api:test
+      - name: Verify production container health and Studio route registration
+        run: |
+          for i in $(seq 1 40); do
+            if curl --silent --fail http://127.0.0.1:10000/health >/tmp/goflow-health.json; then
+              break
+            fi
+            sleep 2
+          done
+          python - <<'PY'
+          import json
+          from urllib.request import urlopen
+
+          def get(path):
+              with urlopen("http://127.0.0.1:10000" + path, timeout=5) as response:
+                  assert response.status == 200
+                  return json.loads(response.read())
+
+          assert get("/health")["status"] == "healthy"
+          paths = {route["path"] for route in get("/openapi.json")["paths"].values()} if False else set()
+          with urlopen("http://127.0.0.1:10000/openapi.json", timeout=5) as response:
+              schema = json.loads(response.read())
+          assert "/api/v1/story/plan" in schema["paths"], "Studio router was not loaded in production image"
+          assert "/api/v1/studio/comfy/wan-animate-submit" in schema["paths"] or any("wan-animate-submit" in path for path in schema["paths"]), "Wan Animate endpoint missing"
+          print("Production container health and Studio route registration passed")
+          PY
+      - name: Stop production API container
+        if: always()
+        run: docker rm -f goflow-api-test || true
