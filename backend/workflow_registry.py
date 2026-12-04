@@ -155,8 +155,10 @@ def build_workflow_prompt(workflow_id: str, values: dict[str, Any]) -> tuple[dic
         if value is None:
             continue
         kind = item["type"]
-        if kind in {"text", "textarea", "select"} and not isinstance(value, str):
+        if kind in {"text", "textarea"} and not isinstance(value, str):
             raise WorkflowRegistryError(f"Input '{input_id}' must be text.")
+        if kind == "select" and (isinstance(value, (dict, list)) or not isinstance(value, (str, int, float, bool))):
+            raise WorkflowRegistryError(f"Input '{input_id}' must be a scalar option value.")
         if kind in {"number", "slider", "seed"} and (isinstance(value, bool) or not isinstance(value, (int, float))):
             raise WorkflowRegistryError(f"Input '{input_id}' must be numeric.")
         if kind == "toggle" and not isinstance(value, bool):
