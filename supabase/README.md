@@ -11,7 +11,9 @@ The migration `migrations/202612040001_project_vel_multitenant_foundation.sql` c
 - `vel_media_assets` — metadata for private uploaded/generated media
 - `vel_generation_jobs` — per-user generation job state and results
 
-A separate migration creates the private `vel-assets` Storage bucket and owner-folder policies after Supabase Storage is enabled. Storage object names must start with the authenticated user's UUID, for example:
+The schema uses composite foreign keys that include `user_id`, preventing a row owned by one user from attaching another user's project, character, or media asset. A separate migration creates the private `vel-assets` Storage bucket and owner-folder policies after Supabase Storage is enabled.
+
+Storage object names must start with the authenticated user's UUID, for example:
 
 ```text
 <auth-user-uuid>/<project-uuid>/references/source.mp4
@@ -26,6 +28,7 @@ Apply `202612040001_project_vel_multitenant_foundation.sql` first using the Supa
 - The browser must use only the Supabase publishable/anon key.
 - Never put the service-role key, database password, or GPU provider credentials in frontend code or a public repository.
 - RLS is enabled on all four VEL tables. Authenticated users can only access rows where `user_id = auth.uid()`.
+- Composite ownership foreign keys also prevent cross-user references between projects, characters, assets, and generation jobs.
 - Private Storage access is limited to objects whose first path segment is the authenticated user's UUID.
 - Backend worker credentials must remain server-side. Backend APIs must validate the caller's Supabase access token and enforce ownership for every project, asset, and job ID; RLS does not protect legacy SQLite-backed endpoints.
 
