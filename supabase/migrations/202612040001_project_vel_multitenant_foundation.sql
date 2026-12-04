@@ -1,5 +1,5 @@
 -- Project VEL multi-user data foundation.
--- Safe to apply to an existing Supabase project: creates new VEL tables/bucket only.
+-- Safe to apply to an existing Supabase project: creates new VEL tables only.
 -- All user data is isolated by auth.uid(); service-role credentials stay server-side.
 
 create extension if not exists pgcrypto;
@@ -11,25 +11,29 @@ create table if not exists public.vel_projects (
   description text not null default '',
   project_data jsonb not null default '{}'::jsonb,
   created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now()
+  updated_at timestamptz not null default now(),
+  unique (id, user_id)
 );
 
 create table if not exists public.vel_characters (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users(id) on delete cascade,
-  project_id uuid references public.vel_projects(id) on delete cascade,
+  project_id uuid,
   name text not null check (char_length(name) between 1 and 160),
   profile jsonb not null default '{}'::jsonb,
   reference_asset_id uuid,
   created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now()
+  updated_at timestamptz not null default now(),
+  unique (id, user_id),
+  foreign key (project_id, user_id)
+    references public.vel_projects(id, user_id) on delete cascade
 );
 
 create table if not exists public.vel_media_assets (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users(id) on delete cascade,
-  project_id uuid references public.vel_projects(id) on delete set null,
-  character_id uuid references public.vel_characters(id) on delete set null,
+  project_id uuid,
+  character_id uuid,
   bucket_id text not null default 'vel-assets',
   object_key text not null,
   original_filename text not null,
@@ -38,22 +42,28 @@ create table if not exists public.vel_media_assets (
   media_kind text not null check (media_kind in ('reference_video','character_image','generated_image','generated_video','audio','other')),
   metadata jsonb not null default '{}'::jsonb,
   created_at timestamptz not null default now(),
-  unique (bucket_id, object_key)
+  unique (id, user_id),
+  unique (bucket_id, object_key),
+  foreign key (project_id, user_id)
+    references public.vel_projects(id, user_id) on delete set null (project_id),
+  foreign key (character_id, user_id)
+    references public.vel_characters(id, user_id) on delete set null (character_id)
 );
 
 alter table public.vel_characters
   drop constraint if exists vel_characters_reference_asset_id_fkey;
 alter table public.vel_characters
-  add constraint vel_characters_reference_asset_id_fkey
-  foreign key (reference_asset_id) references public.vel_media_assets(id) on delete set null;
+  add constraint vel_characters_reference_asset_owner_fkey
+  foreign key (reference_asset_id, user_id)
+  references public.vel_media_assets(id, user_id) on delete set null (reference_asset_id);
 
 create table if not exists public.vel_generation_jobs (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users(id) on delete cascade,
-  project_id uuid references public.vel_projects(id) on delete set null,
-  character_id uuid references public.vel_characters(id) on delete set null,
-  source_asset_id uuid references public.vel_media_assets(id) on delete set null,
-  output_asset_id uuid references public.vel_media_assets(id) on delete set null,
+  project_id uuid,
+  character_id uuid,
+  source_asset_id uuid,
+  output_asset_id uuid,
   provider text not null default 'pending',
   workflow text not null default 'wan2.2-animate',
   status text not null default 'queued'
@@ -64,7 +74,15 @@ create table if not exists public.vel_generation_jobs (
   error_message text,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
-  completed_at timestamptz
+  completed_at timestamptz,
+  foreign key (project_id, user_id)
+    references public.vel_projects(id, user_id) on delete set null (project_id),
+  foreign key (character_id, user_id)
+    references public.vel_characters(id, user_id) on delete set null (character_id),
+  foreign key (source_asset_id, user_id)
+    references public.vel_media_assets(id, user_id) on delete set null (source_asset_id),
+  foreign key (output_asset_id, user_id)
+    references public.vel_media_assets(id, user_id) on delete set null (output_asset_id)
 );
 
 create index if not exists vel_projects_user_updated_idx
@@ -121,13 +139,7 @@ create policy "vel_characters_select_own" on public.vel_characters
 for select to authenticated using (user_id = (select auth.uid()));
 drop policy if exists "vel_characters_insert_own" on public.vel_characters;
 create policy "vel_characters_insert_own" on public.vel_characters
-for insert to authenticated with check (
-  user_id = (select auth.uid()) and
-  (project_id is null or exists (
-    select 1 from public.vel_projects p
-    where p.id = project_id and p.user_id = (select auth.uid())
-  ))
-);
+for insert to authenticated with check (user_id = (select auth.uid()));
 drop policy if exists "vel_characters_update_own" on public.vel_characters;
 create policy "vel_characters_update_own" on public.vel_characters
 for update to authenticated using (user_id = (select auth.uid()))
