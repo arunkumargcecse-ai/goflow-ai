@@ -36,7 +36,7 @@ class LocalWorkflowRegistryTests(unittest.TestCase):
                  "bind": [{"node": "1", "field": "resolution"}]},
                 {"id": "reference", "type": "image", "label": "Reference image", "bind": [{"node": "3", "field": "image"}]},
                 {"id": "aspect", "type": "select", "label": "Aspect", "default": "1:1",
-                 "options": [{"value": "9:16", "label": "Vertical", "sets": [
+                 "options": [{"value": "1:1", "label": "Square"}, {"value": "9:16", "label": "Vertical", "sets": [
                      {"node": "2", "field": "width", "value": 768},
                      {"node": "2", "field": "height", "value": 1344}
                  ]}]},
