@@ -11,7 +11,7 @@ The migration `migrations/202612040001_project_vel_multitenant_foundation.sql` c
 - `vel_media_assets` — metadata for private uploaded/generated media
 - `vel_generation_jobs` — per-user generation job state and results
 
-It also creates the private `vel-assets` Storage bucket and owner-folder policies. Storage object names must start with the authenticated user's UUID, for example:
+A separate migration creates the private `vel-assets` Storage bucket and owner-folder policies after Supabase Storage is enabled. Storage object names must start with the authenticated user's UUID, for example:
 
 ```text
 <auth-user-uuid>/<project-uuid>/references/source.mp4
@@ -19,7 +19,7 @@ It also creates the private `vel-assets` Storage bucket and owner-folder policie
 <auth-user-uuid>/<project-uuid>/outputs/shot-001.mp4
 ```
 
-Apply this migration using the Supabase migration workflow or the Supabase dashboard SQL editor. It is designed to be additive and does not drop or rewrite existing tables. Confirm the project is active and take a backup before applying migrations to a production project.
+Apply `202612040001_project_vel_multitenant_foundation.sql` first using the Supabase migration workflow or dashboard SQL editor. Apply `202612040002_project_vel_private_storage.sql` only after the Storage service is enabled and `storage.objects` exists. Both are additive and do not drop or rewrite existing application tables. Confirm the project is active and take a backup before applying migrations to a production project.
 
 ## Security model
 
