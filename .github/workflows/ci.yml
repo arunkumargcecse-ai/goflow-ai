@@ -59,6 +59,20 @@ jobs:
           print(f"HTML parsed; extracted {len(parser.scripts)} inline script block(s)")
           PY
           node --check /tmp/goflow-inline.js
+          node --check service-worker.js
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          manifest = json.loads(Path("manifest.webmanifest").read_text(encoding="utf-8"))
+          assert manifest["display"] == "standalone"
+          assert manifest["start_url"] == "/"
+          assert any(icon["src"] == "/icons/vel-icon.svg" for icon in manifest["icons"])
+          assert Path("icons/vel-icon.svg").is_file()
+          html = Path("index.html").read_text(encoding="utf-8")
+          assert 'rel="manifest"' in html
+          assert 'navigator.serviceWorker.register' in html
+          print("PWA manifest, icon, install metadata and service worker registration passed")
+          PY
 
   backend-smoke-test:
     runs-on: ubuntu-latest
