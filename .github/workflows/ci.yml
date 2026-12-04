@@ -55,7 +55,7 @@ jobs:
           parser.close()
           assert "<!doctype html>" in html.lower(), "Missing HTML5 doctype"
           assert parser.scripts, "No inline JavaScript found"
-          Path("/tmp/goflow-inline.js").write_text("\\n".join(parser.scripts), encoding="utf-8")
+          Path("/tmp/goflow-inline.js").write_text(chr(10).join(parser.scripts), encoding="utf-8")
           print(f"HTML parsed; extracted {len(parser.scripts)} inline script block(s)")
           PY
           node --check /tmp/goflow-inline.js
