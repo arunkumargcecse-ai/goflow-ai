@@ -30,6 +30,7 @@ from reference_video import ReferenceVideoError, inspect_reference_video
 from reference_analysis import ReferenceAnalysisError, analyze_reference_video
 from character_engine import build_shot_prompt
 from wan_workflow_export import WanWorkflowExportError, build_wan_animate_ui_workflow
+from wan_api_workflow import WanAPIWorkflowError, bind_wan_animate_inputs, load_api_workflow, parse_bindings
 from gpu_budget import budget_status as get_gpu_budget_status, reserve_remote_job, release_reservation
 
 router = APIRouter()
@@ -477,6 +478,50 @@ def submit_comfy_workflow(payload: ComfyWorkflowSubmission):
     return {"provider": "comfyui", "prompt_id": result["prompt_id"], "status": "queued",
             "status_url": f"/api/v1/studio/comfy/jobs/{result['prompt_id']}",
             "gpu_budget": estimate}
+
+
+class WanAnimateAPISubmission(BaseModel):
+    video_ref: str = Field(min_length=1, max_length=320)
+    image_ref: str = Field(min_length=1, max_length=320)
+    prompt: str = Field(min_length=1, max_length=4000)
+    client_id: str | None = Field(default=None, max_length=128)
+
+
+@router.post("/studio/comfy/wan-animate-submit", status_code=202)
+def submit_wan_animate_api_workflow(payload: WanAnimateAPISubmission):
+    """Bind uploaded assets to a configured ComfyUI API-format Wan workflow and queue it."""
+    workflow_path = os.getenv(
+        "GOFLOW_WAN_API_WORKFLOW_PATH",
+        str(Path(__file__).parent / "workflows" / "wan2-2-animate" / "wan_animate_api.json"),
+    )
+    try:
+        workflow = load_api_workflow(workflow_path)
+        bindings = parse_bindings(os.getenv("GOFLOW_WAN_API_BINDINGS"))
+        bound_workflow = bind_wan_animate_inputs(
+            workflow, payload.video_ref, payload.image_ref, payload.prompt, bindings
+        )
+    except WanAPIWorkflowError as exc:
+        raise HTTPException(503, str(exc)) from exc
+
+    reservation_id = uuid.uuid4().hex
+    try:
+        estimate = reserve_remote_job(reservation_id)
+    except (RuntimeError, ValueError) as exc:
+        raise HTTPException(429, str(exc)) from exc
+    try:
+        result = comfy_submit(bound_workflow, payload.client_id)
+    except (ComfyUIError, ValueError) as exc:
+        release_reservation(reservation_id)
+        raise HTTPException(503 if isinstance(exc, ComfyUIError) else 422, str(exc)) from exc
+    return {
+        "provider": "comfyui",
+        "workflow_family": "wan2.2-animate",
+        "prompt_id": result["prompt_id"],
+        "status": "queued",
+        "status_url": f"/api/v1/studio/comfy/jobs/{result['prompt_id']}",
+        "gpu_budget": estimate,
+        "note": "Queued only; wait for job completion and imported output before marking a render successful.",
+    }
 
 
 def _studio_output_dir() -> Path:
