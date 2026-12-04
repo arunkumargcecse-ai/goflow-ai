@@ -30,6 +30,12 @@ Then call `POST /api/v1/studio/comfy/wan-animate-submit` with the returned
 API prompt, validates all bindings, enforces the existing remote GPU budget, and
 returns a ComfyUI prompt ID and status URL.
 
+For a saved Creator Studio shot map, the direct execution route is
+`POST /api/v1/studio/reference-videos/shot-maps/{map_id}/shots/{shot_index}/submit-wan-animate`.
+It resolves the stored reference video and assigned character reference, uploads
+both to ComfyUI, builds the shot prompt from the character profile, then submits
+the configured API workflow. This is the intended end-to-end shot handoff.
+
 The endpoint does not download models or provision a GPU. A real render is only
 verified after ComfyUI completes the job and the output is imported into Creator
 Studio. Keep the worker URL on HTTPS when it crosses a public network, and keep
