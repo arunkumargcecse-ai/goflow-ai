@@ -48,7 +48,7 @@ class LocalWorkflowRegistryTests(unittest.TestCase):
             "custom_nodes": [],
         }
         graph = {
-            "1": {"class_type": "TestSampler", "inputs": {"text": "", "steps": 1}},
+            "1": {"class_type": "TestSampler", "inputs": {"text": "", "steps": 1, "resolution": 1}},
             "2": {"class_type": "SaveImage", "inputs": {"images": ["1", 0], "width": 1024, "height": 1024}},
             "3": {"class_type": "LoadImage", "inputs": {"image": ""}},
         }
@@ -98,20 +98,24 @@ class LocalWorkflowRegistryTests(unittest.TestCase):
             build_workflow_prompt("sample-image", {})
 
     def test_imported_freefield_apps_are_locally_runnable_and_keep_license_metadata(self):
-        for workflow_id in ("create-image", "sfx", "music"):
-            form = get_workflow_form(workflow_id)
-            self.assertTrue(form["ready"])
-            self.assertTrue(form["models"])
-            self.assertTrue(all(model.get("license") for model in form["models"]))
-            graph, manifest = build_workflow_prompt(workflow_id, {})
-            self.assertTrue(graph)
-            self.assertEqual(manifest["id"], workflow_id)
+        workflow_dir = str(Path(__file__).parent / "workflows")
+        with patch.dict(os.environ, {"GOFLOW_WORKFLOW_DIR": workflow_dir}):
+            for workflow_id in ("create-image", "sfx", "music"):
+                form = get_workflow_form(workflow_id)
+                self.assertTrue(form["ready"])
+                self.assertTrue(form["models"])
+                self.assertTrue(all(model.get("license") for model in form["models"]))
+                graph, manifest = build_workflow_prompt(workflow_id, {})
+                self.assertTrue(graph)
+                self.assertEqual(manifest["id"], workflow_id)
 
     def test_imported_create_image_applies_vertical_aspect_option_sets(self):
-        graph, _ = build_workflow_prompt(
-            "create-image",
-            {"prompt": "A cinematic rainy street", "aspect": "9:16", "resolution": 1},
-        )
+        workflow_dir = str(Path(__file__).parent / "workflows")
+        with patch.dict(os.environ, {"GOFLOW_WORKFLOW_DIR": workflow_dir}):
+            graph, _ = build_workflow_prompt(
+                "create-image",
+                {"prompt": "A cinematic rainy street", "aspect": "9:16", "resolution": 1},
+            )
         self.assertEqual(graph["18:6"]["inputs"]["width"], 768)
         self.assertEqual(graph["18:6"]["inputs"]["height"], 1344)
 
