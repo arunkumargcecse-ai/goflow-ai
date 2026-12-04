@@ -153,7 +153,6 @@ jobs:
                   return json.loads(response.read())
 
           assert get("/health")["status"] == "healthy"
-          paths = {route["path"] for route in get("/openapi.json")["paths"].values()} if False else set()
           with urlopen("http://127.0.0.1:10000/openapi.json", timeout=5) as response:
               schema = json.loads(response.read())
           assert "/api/v1/story/plan" in schema["paths"], "Studio router was not loaded in production image"
