@@ -524,6 +524,91 @@ def submit_wan_animate_api_workflow(payload: WanAnimateAPISubmission):
     }
 
 
+@router.post("/studio/reference-videos/shot-maps/{map_id}/shots/{shot_index}/submit-wan-animate", status_code=202)
+def submit_reference_shot_to_wan_animate(map_id: str, shot_index: int):
+    """Execute one saved reference shot through the configured Wan API workflow."""
+    if not re.fullmatch(r"[a-f0-9]{32}", map_id):
+        raise HTTPException(422, "Invalid shot map id.")
+    if shot_index < 1 or shot_index > 12:
+        raise HTTPException(422, "Shot index must be between 1 and 12.")
+    init_studio_db()
+    with _connect() as db:
+        row = db.execute(
+            "SELECT map_json FROM studio_reference_shot_maps WHERE id = ?", (map_id,)
+        ).fetchone()
+    if not row:
+        raise HTTPException(404, "Reference shot map not found.")
+    shot_map = json.loads(row["map_json"])
+    shots = shot_map.get("shots", [])
+    if shot_index > len(shots):
+        raise HTTPException(404, "Shot index is outside this shot map.")
+    shot = shots[shot_index - 1]
+    reference = _studio_media_record(shot_map["reference_media_id"])
+    if reference["media_type"] != "video":
+        raise HTTPException(422, "Shot map reference must be a video.")
+
+    character_media_id = shot.get("character_media_id")
+    character = None
+    if shot.get("character_id"):
+        with _connect() as db:
+            profile_row = db.execute(
+                "SELECT profile_json FROM studio_characters WHERE id = ?",
+                (shot["character_id"],),
+            ).fetchone()
+        if not profile_row:
+            raise HTTPException(422, "Assigned character bible no longer exists.")
+        character = json.loads(profile_row["profile_json"])
+        if not character_media_id and character.get("reference_media_ids"):
+            character_media_id = character["reference_media_ids"][0]
+    if not character_media_id:
+        raise HTTPException(422, "Assign a character reference image before submitting this shot.")
+    image = _studio_media_record(character_media_id)
+    if image["media_type"] != "image":
+        raise HTTPException(422, "Assigned character reference must be an image.")
+
+    workflow_path = os.getenv(
+        "GOFLOW_WAN_API_WORKFLOW_PATH",
+        str(Path(__file__).parent / "workflows" / "wan2-2-animate" / "wan_animate_api.json"),
+    )
+    try:
+        prompt = build_shot_prompt(shot, character)
+        video_upload = comfy_upload_video(
+            reference["filename"], reference["content_type"], Path(reference["path"]).read_bytes()
+        )
+        image_upload = comfy_upload_image(
+            image["filename"], image["content_type"], Path(image["path"]).read_bytes()
+        )
+        workflow = load_api_workflow(workflow_path)
+        bindings = parse_bindings(os.getenv("GOFLOW_WAN_API_BINDINGS"))
+        bound_workflow = bind_wan_animate_inputs(
+            workflow, video_upload["video_ref"], image_upload["image_ref"], prompt, bindings
+        )
+    except (ComfyUIError, WanAPIWorkflowError, OSError, ValueError) as exc:
+        raise HTTPException(503 if isinstance(exc, ComfyUIError) else 422, str(exc)) from exc
+
+    reservation_id = uuid.uuid4().hex
+    try:
+        estimate = reserve_remote_job(reservation_id)
+    except (RuntimeError, ValueError) as exc:
+        raise HTTPException(429, str(exc)) from exc
+    try:
+        result = comfy_submit(bound_workflow)
+    except (ComfyUIError, ValueError) as exc:
+        release_reservation(reservation_id)
+        raise HTTPException(503 if isinstance(exc, ComfyUIError) else 422, str(exc)) from exc
+    return {
+        "provider": "comfyui",
+        "workflow_family": "wan2.2-animate",
+        "map_id": map_id,
+        "shot_index": shot_index,
+        "prompt_id": result["prompt_id"],
+        "status": "queued",
+        "status_url": f"/api/v1/studio/comfy/jobs/{result['prompt_id']}",
+        "gpu_budget": estimate,
+        "note": "Queued only; poll the job and verify the imported output before marking this shot complete.",
+    }
+
+
 def _studio_output_dir() -> Path:
     path = Path(os.getenv("GOFLOW_DATA_DIR", Path(__file__).parent / "data")).resolve() / "studio_outputs"
     path.mkdir(parents=True, exist_ok=True)
