@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import os
 import unittest
+from types import SimpleNamespace
+from unittest.mock import patch
 
 import jwt
 from fastapi import HTTPException
@@ -40,8 +42,13 @@ class SupabaseAuthTests(unittest.TestCase):
              "iat": 1, "exp": 9999999999},
             key="", algorithm="none",
         )
-        with self.assertRaises(HTTPException) as error:
-            supabase_auth.verify_access_token(token)
+        # Isolate JWT algorithm validation from a real network/JWKS dependency.
+        with patch.object(supabase_auth, "_jwks_client") as client:
+            client.return_value.get_signing_key_from_jwt.return_value = SimpleNamespace(
+                key="not-used-because-algorithm-is-rejected"
+            )
+            with self.assertRaises(HTTPException) as error:
+                supabase_auth.verify_access_token(token)
         self.assertEqual(error.exception.status_code, 401)
 
 
