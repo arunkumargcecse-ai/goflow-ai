@@ -530,4 +530,106 @@ let saveTimer;document.addEventListener('input',e=>{if(e.target.matches('input,t
     });
   }
 })();
-</script></body></html>
+</script>
+<style>
+#velCloudPanel{position:relative;z-index:20;margin:18px auto;max-width:1180px;padding:18px;border:1px solid #b69b72;border-radius:16px;background:#171613;color:#f3eadb}
+#velCloudPanel input{background:#24211c;color:#fff;border:1px solid #665842;border-radius:8px;padding:10px;min-width:0}
+#velCloudPanel button{background:#b69b72;color:#171613;border:0;border-radius:8px;padding:10px 14px;font-weight:700;cursor:pointer}
+#velCloudPanel .vel-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+#velCloudPanel small{color:#c9b99e}#velCloudStatus{white-space:pre-wrap;color:#d8c6a8}
+</style>
+<section id="velCloudPanel" aria-label="Project VEL cloud account">
+  <h2 style="margin:0 0 6px">Project VEL Cloud Sync</h2>
+  <small>Sign in to keep projects in your private cloud account and access them across devices.</small>
+  <div class="vel-row" id="velAuthFields">
+    <input id="velEmail" type="email" autocomplete="email" placeholder="Email address" aria-label="Email address">
+    <input id="velPassword" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password">
+    <button id="velSignIn" type="button">Sign in</button><button id="velSignUp" type="button">Create account</button>
+  </div>
+  <div class="vel-row" id="velCloudActions" hidden>
+    <button id="velCloudSave" type="button">Save current project to cloud</button>
+    <button id="velCloudLoad" type="button">Load my cloud projects</button>
+    <button id="velSignOut" type="button">Sign out</button>
+  </div>
+  <div id="velCloudStatus" role="status" aria-live="polite">Cloud sync is not connected yet.</div>
+  <div id="velCloudProjects"></div>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const api = 'https://goflow-ai-2.onrender.com/api/v1/account';
+  let supabaseClient = null, session = null;
+  const status = message => { $('velCloudStatus').textContent = message; };
+  const showSignedIn = () => {
+    $('velAuthFields').hidden = !!session;
+    $('velCloudActions').hidden = !session;
+  };
+  async function init() {
+    try {
+      const response = await fetch(api + '/config');
+      if (!response.ok) throw new Error('Cloud account configuration is not available.');
+      const cfg = await response.json();
+      if (!window.supabase?.createClient) throw new Error('Supabase client library did not load.');
+      supabaseClient = window.supabase.createClient(cfg.supabase_url, cfg.supabase_publishable_key);
+      const result = await supabaseClient.auth.getSession();
+      session = result.data.session;
+      showSignedIn();
+      status(session ? 'Signed in as ' + (session.user.email || 'your account') : 'Sign in to enable private cloud sync.');
+      supabaseClient.auth.onAuthStateChange((_event, next) => {
+        session = next; showSignedIn();
+        status(session ? 'Signed in as ' + (session.user.email || 'your account') : 'Signed out.');
+      });
+    } catch (error) { status('Cloud setup: ' + error.message); }
+  }
+  async function cloud(path, options={}) {
+    if (!session?.access_token) throw new Error('Please sign in first.');
+    const response = await fetch(api + path, {
+      ...options, headers: {...(options.headers || {}), Authorization: 'Bearer ' + session.access_token,
+        ...(options.body ? {'Content-Type':'application/json'} : {})}
+    });
+    const data = response.status === 204 ? null : await response.json();
+    if (!response.ok) throw new Error(data?.detail || 'Cloud request failed.');
+    return data;
+  }
+  $('velSignIn').onclick = async () => {
+    try {
+      const {error} = await supabaseClient.auth.signInWithPassword({email:$('velEmail').value.trim(),password:$('velPassword').value});
+      if(error) throw error;
+    } catch(error) { status('Sign-in failed: ' + error.message); }
+  };
+  $('velSignUp').onclick = async () => {
+    try {
+      const {data,error} = await supabaseClient.auth.signUp({email:$('velEmail').value.trim(),password:$('velPassword').value});
+      if(error) throw error;
+      status(data.session ? 'Account created and signed in.' : 'Account created. Check your email to confirm, then sign in.');
+    } catch(error) { status('Account creation failed: ' + error.message); }
+  };
+  $('velSignOut').onclick = async () => { try { const {error}=await supabaseClient.auth.signOut(); if(error)throw error; } catch(error){status(error.message);} };
+  $('velCloudSave').onclick = async () => {
+    try {
+      const project = {name:($('title')?.value || 'Untitled VEL project').trim().slice(0,160),
+        description:'Saved from Project VEL Creator Studio',
+        project_data:{saved_at:new Date().toISOString(), scenes: typeof scenes!=='undefined' ? scenes : []}};
+      const saved = await cloud('/projects',{method:'POST',body:JSON.stringify(project)});
+      status('Saved to private cloud: ' + saved.name + ' · ' + saved.id);
+    } catch(error) { status('Cloud save failed: ' + error.message); }
+  };
+  $('velCloudLoad').onclick = async () => {
+    try {
+      const projects = await cloud('/projects');
+      $('velCloudProjects').innerHTML = '';
+      projects.forEach(project => {
+        const item=document.createElement('div'); item.style.cssText='padding:8px 0;border-top:1px solid #665842';
+        const title=document.createElement('strong'); title.textContent=project.name;
+        const meta=document.createElement('small'); meta.textContent=' · Updated '+new Date(project.updated_at).toLocaleString();
+        item.append(title,meta); $('velCloudProjects').append(item);
+      });
+      status('Loaded ' + projects.length + ' cloud project(s).');
+    } catch(error) { status('Cloud load failed: ' + error.message); }
+  };
+  init();
+})();
+</script>
+
+</body></html>
