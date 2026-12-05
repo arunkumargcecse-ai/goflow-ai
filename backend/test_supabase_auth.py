@@ -1,38 +1,49 @@
 from __future__ import annotations
 
 import os
-from unittest.mock import patch
+import unittest
 
-import pytest
+import jwt
 from fastapi import HTTPException
 
 import supabase_auth
 
 
-def test_auth_not_configured_fails_closed(monkeypatch):
-    monkeypatch.delenv("SUPABASE_URL", raising=False)
-    with pytest.raises(HTTPException) as error:
-        supabase_auth.verify_access_token("not-a-token")
-    assert error.value.status_code == 503
+class SupabaseAuthTests(unittest.TestCase):
+    def setUp(self):
+        self.old_url = os.environ.get("SUPABASE_URL")
+        os.environ["SUPABASE_URL"] = "https://example.supabase.co"
+
+    def tearDown(self):
+        if self.old_url is None:
+            os.environ.pop("SUPABASE_URL", None)
+        else:
+            os.environ["SUPABASE_URL"] = self.old_url
+        supabase_auth._jwks_client.cache_clear()
+
+    def test_auth_not_configured_fails_closed(self):
+        os.environ.pop("SUPABASE_URL", None)
+        with self.assertRaises(HTTPException) as error:
+            supabase_auth.verify_access_token("not-a-token")
+        self.assertEqual(error.exception.status_code, 503)
+
+    def test_invalid_token_fails_closed(self):
+        with self.assertRaises(HTTPException) as error:
+            supabase_auth.verify_access_token("not-a-jwt")
+        self.assertEqual(error.exception.status_code, 401)
+
+    def test_unsigned_token_is_rejected(self):
+        token = jwt.encode(
+            {"sub": "00000000-0000-0000-0000-000000000001",
+             "role": "authenticated", "aud": "authenticated",
+             "iss": "https://example.supabase.co/auth/v1",
+             "iat": 1, "exp": 9999999999},
+            key="", algorithm="none",
+        )
+        with self.assertRaises(HTTPException) as error:
+            supabase_auth.verify_access_token(token)
+        self.assertEqual(error.exception.status_code, 401)
 
 
-def test_invalid_token_fails_closed(monkeypatch):
-    monkeypatch.setenv("SUPABASE_URL", "https://example.supabase.co")
-    with pytest.raises(HTTPException) as error:
-        supabase_auth.verify_access_token("not-a-jwt")
-    assert error.value.status_code == 401
-
-
-def test_unverified_payload_is_never_accepted(monkeypatch):
-    monkeypatch.setenv("SUPABASE_URL", "https://example.supabase.co")
-    # A syntactically valid unsigned JWT must not bypass signature validation.
-    import jwt
-    token = jwt.encode(
-        {"sub": "00000000-0000-0000-0000-000000000001",
-         "role": "authenticated", "aud": "authenticated",
-         "iss": "https://example.supabase.co/auth/v1", "iat": 1, "exp": 9999999999},
-        key="", algorithm="none",
-    )
-    with pytest.raises(HTTPException) as error:
-        supabase_auth.verify_access_token(token)
-    assert error.value.status_code == 401
+if __name__ == "__main__":
+    unittest.main()
