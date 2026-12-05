@@ -143,7 +143,7 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=os.getenv("GOFLOW_CORS_ORIGINS", "*").split(","),
-    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
     allow_headers=["*"],
 )
 
@@ -475,5 +475,7 @@ def job_output(job_id: str, _authorized: None = Depends(require_api_key)):
 
 # Studio story and generation orchestration (all routes require the API key).
 from studio_routes import router as studio_router
+from account_routes import router as account_router
 
 app.include_router(studio_router, prefix="/api/v1", dependencies=[Depends(require_api_key)])
+app.include_router(account_router, prefix="/api/v1")
