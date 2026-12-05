@@ -1,6 +1,5 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": "mkdir -p .vercel-output/icons && cp index.html manifest.webmanifest service-worker.js .vercel-output/ && cp icons/vel-icon.svg .vercel-output/icons/",
-  "outputDirectory": ".vercel-output"
+  "outputDirectory": "public"
 }

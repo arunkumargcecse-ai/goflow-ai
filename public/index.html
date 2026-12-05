@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080a12"><meta name="description" content="Create cinematic stories, storyboards and videos with goflow.ai Creator Studio."><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="goflow.ai"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icons/vel-icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icons/vel-icon.svg"><title>goflow.ai — Creator Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0e13;--panel:#171922;--panel2:#20232d;--line:#303440;--ink:#f4f1eb;--muted:#a4a8b4;--gold:#d5b982;--red:#a83240;--green:#69c69a}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#38202a 0,transparent 38%),var(--bg);color:var(--ink);font:15px Inter,system-ui, sans-serif;padding-bottom:40px}header{position:sticky;top:0;z-index:5;background:#0d0e13ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:14px max(16px,calc((100% - 1050px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:850;font-size:22px;letter-spacing:-1px}.brand span{color:var(--gold)}.muted{color:var(--muted);font-size:13px}.status{font-size:11px;border:1px solid var(--line);border-radius:30px;padding:6px 9px;color:var(--gold)}main{max-width:1050px;margin:auto;padding:18px}.hero{border:1px solid #5a3941;border-radius:20px;padding:22px;background:linear-gradient(125deg,#351720,#191922 70%);margin-bottom:16px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:1.6px;font-weight:800}.hero h1{font-size:clamp(25px,5vw,40px);line-height:1.05;margin:10px 0}.hero p{max-width:650px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px;margin-bottom:14px;min-width:0}.card h2{font-size:18px;margin:0 0 6px}.card h3{font-size:14px;margin:0}.tabs{display:flex;gap:8px;overflow:auto;padding:3px 0 12px;position:sticky;top:57px;background:#0d0e13ed;z-index:4}.tabs button,.btn{border:1px solid var(--line);border-radius:11px;padding:10px 13px;background:var(--panel2);color:var(--ink);font-weight:700;white-space:nowrap;cursor:pointer}.tabs button.active,.btn.primary{background:var(--red);border-color:var(--red)}.btn.subtle{background:transparent}.btn.danger{color:#ff9ca5}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}label{display:block;color:var(--gold);font-size:12px;font-weight:650;margin:12px 0 6px}input,textarea,select{width:100%;background:#101219;border:1px solid var(--line);border-radius:10px;padding:11px;color:var(--ink);font:inherit;min-width:0}textarea{min-height:95px;resize:vertical}.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.scene{border:1px solid var(--line);border-radius:13px;padding:13px;margin:10px 0;background:#13151c}.scenehead{display:flex;justify-content:space-between;align-items:center;gap:8px}.scenegrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hide{display:none!important}.notice{border-left:3px solid var(--gold);padding:10px 12px;background:#24212a;color:var(--muted);font-size:12px;border-radius:0 8px 8px 0}.metric{font-size:24px;font-weight:800}.pill{display:inline-block;border:1px solid #63533d;border-radius:30px;padding:4px 8px;color:var(--gold);font-size:11px}.list{display:grid;gap:8px}.item{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:9px 0}.item:last-child{border:0}.ok{color:var(--green)}footer{max-width:1050px;margin:auto;padding:0 18px 24px;color:var(--muted);font-size:12px}@media(max-width:680px){main{padding:12px}.grid,.scenegrid{grid-template-columns:1fr}.row{grid-template-columns:1fr 1fr}.hero{padding:18px}.tabs{top:55px}.row .full{grid-column:1/-1}}
+
+/* Premium Studio visual system */
+:root{color-scheme:dark;--bg:#080a12;--panel:rgba(19,23,37,.82);--panel2:#171d2d;--line:rgba(151,169,212,.17);--ink:#f5f7ff;--muted:#9da8c1;--gold:#b9a0ff;--red:#7865ff;--green:#65e2bd;--glow:rgba(120,101,255,.28)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{padding-bottom:50px;background:radial-gradient(ellipse at 8% 0%,rgba(104,80,255,.23),transparent 34%),radial-gradient(ellipse at 94% 16%,rgba(22,190,190,.13),transparent 28%),linear-gradient(145deg,#080a12,#0d1220 48%,#090b13);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.01em;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:-30%;pointer-events:none;z-index:-1;background:conic-gradient(from 180deg at 50% 50%,transparent,rgba(111,91,255,.07),transparent,rgba(40,210,190,.05),transparent);filter:blur(65px);animation:ambient 24s linear infinite}
+@keyframes ambient{to{transform:rotate(360deg)}}@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}@keyframes pulseGlow{0%,100%{box-shadow:0 0 0 rgba(120,101,255,0)}50%{box-shadow:0 0 32px rgba(120,101,255,.16)}}@keyframes shimmer{to{background-position:200% center}}
+header{padding:13px max(18px,calc((100% - 1240px)/2));background:rgba(8,10,18,.78);border-bottom:1px solid var(--line);backdrop-filter:blur(22px);box-shadow:0 8px 30px #0003}
+.brand{font-size:25px;letter-spacing:-1.4px}.brand span{background:linear-gradient(90deg,#a99aff,#69e6d2);background-clip:text;color:transparent}.muted{color:var(--muted);line-height:1.55}.status{border:1px solid rgba(123,230,202,.3);background:rgba(48,180,148,.08);color:#8debd2;padding:7px 11px;letter-spacing:.07em}
+main{max-width:1240px;padding:24px 20px 34px}.hero{position:relative;isolation:isolate;overflow:hidden;border:1px solid rgba(164,151,255,.27);border-radius:27px;padding:clamp(24px,4vw,44px);margin-bottom:20px;background:radial-gradient(ellipse at 82% 18%,rgba(112,92,255,.35),transparent 35%),radial-gradient(ellipse at 100% 100%,rgba(38,207,194,.16),transparent 34%),linear-gradient(125deg,rgba(37,33,76,.95),rgba(17,23,40,.95) 64%,rgba(12,25,37,.95));box-shadow:0 24px 70px #0005;animation:rise .7s both}
+.hero:after{content:"✦";position:absolute;right:8%;top:8%;font-size:clamp(90px,16vw,190px);line-height:1;color:rgba(205,197,255,.08);text-shadow:0 0 55px rgba(150,130,255,.2);z-index:-1;animation:float 7s ease-in-out infinite}@keyframes float{50%{transform:translateY(-13px) rotate(8deg)}}
+.eyebrow{color:#c5baff;letter-spacing:2px}.hero h1{max-width:760px;font-size:clamp(32px,5.2vw,58px);letter-spacing:-2px;line-height:1.02;margin:13px 0}.hero p{font-size:15px;max-width:700px}
+.grid{gap:18px}.card{position:relative;background:linear-gradient(145deg,rgba(23,29,47,.92),rgba(14,18,31,.91));border:1px solid var(--line);border-radius:20px;padding:22px;margin-bottom:17px;box-shadow:0 14px 40px rgba(0,0,0,.18);backdrop-filter:blur(14px);animation:rise .55s both;transition:transform .25s,border-color .25s,box-shadow .25s}.card:hover{transform:translateY(-3px);border-color:rgba(163,148,255,.36);box-shadow:0 20px 50px rgba(0,0,0,.28),0 0 25px rgba(120,101,255,.07)}.card h2{font-size:19px;letter-spacing:-.35px}.card h2:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,#a99aff,#6ce4d2);margin:0 10px 2px 0;box-shadow:0 0 12px #9d8bff}
+.tabs{top:62px;gap:9px;padding:10px 0 16px;background:rgba(8,10,18,.84);backdrop-filter:blur(16px);scrollbar-width:none}.tabs button,.btn{border:1px solid var(--line);border-radius:13px;padding:11px 15px;background:rgba(27,33,52,.9);color:#dce3f7;font-weight:700;transition:all .22s ease;box-shadow:inset 0 1px rgba(255,255,255,.035)}.tabs button:hover,.btn:hover{transform:translateY(-2px);border-color:rgba(168,153,255,.55);box-shadow:0 8px 22px rgba(0,0,0,.22)}.tabs button.active,.btn.primary{background:linear-gradient(110deg,#7967ff,#5a8bff 55%,#36bdb0);border:0;color:white;box-shadow:0 8px 24px rgba(105,103,255,.27);background-size:180% auto}.btn.primary:hover{background-position:right center}.btn.subtle{background:transparent}.btn.danger{color:#ff9cae}
+label{color:#c5baff;font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin:15px 0 7px}input,textarea,select{background:rgba(7,11,21,.78);border:1px solid rgba(146,161,205,.2);border-radius:12px;padding:13px 14px;color:#f4f6ff;transition:border-color .2s,box-shadow .2s,background .2s}input:focus,textarea:focus,select:focus{outline:none;border-color:#9281ff;box-shadow:0 0 0 3px rgba(130,112,255,.14);background:#0d1221}textarea{line-height:1.55}.row{gap:12px}.scene{background:linear-gradient(145deg,rgba(26,33,53,.85),rgba(14,18,30,.9));border:1px solid var(--line);border-radius:17px;padding:17px;margin:13px 0;transition:border-color .2s}.scene:hover{border-color:rgba(143,128,255,.42)}.scenehead h3{font-size:15px}.notice{border-left:3px solid #9583ff;background:rgba(118,99,255,.09);color:#b4bfd7;border-radius:0 12px 12px 0;padding:12px 14px}.pill{border:1px solid rgba(160,145,255,.28);background:rgba(125,106,255,.09);color:#c6bbff;padding:5px 10px}.metric{font-size:34px;letter-spacing:-1px;background:linear-gradient(90deg,#fff,#b9b0ff,#7de6d6);background-clip:text;color:transparent}.item{border-bottom-color:rgba(151,169,212,.12);padding:12px 2px}.ok{color:var(--green)}.actions{gap:10px}footer{max-width:1240px;padding:0 20px 30px}
+.pane:not(.hide){animation:rise .35s both}.pane .card:nth-child(2){animation-delay:.06s}.pane .card:nth-child(3){animation-delay:.12s}
+#timelineRows .item{padding:13px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(9,14,26,.48);margin:5px 0}
+#renderOutput .btn{margin-top:8px}
+@media(max-width:680px){header{padding:12px 15px}.brand{font-size:23px}main{padding:14px 12px 26px}.hero{border-radius:21px;padding:23px 20px}.hero h1{letter-spacing:-1.3px}.grid,.scenegrid{grid-template-columns:1fr}.row{grid-template-columns:1fr 1fr}.row .full{grid-column:1/-1}.card{padding:17px;border-radius:17px}.tabs{top:58px;margin:0 -12px;padding:10px 12px 14px}.tabs button{font-size:12px;padding:10px 12px}.actions .btn{flex:1 1 auto}.status{font-size:9px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+
+/* Visual editing workspace */.media-preview{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#05070c;z-index:2}.preview-media-actions{display:flex;gap:6px}.preview-controls{flex-wrap:wrap}.preview-controls>div{display:flex;gap:6px}
+.editor-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(250px,.8fr);gap:16px}.editor-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.preview-stage{position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;min-height:360px;margin:18px auto 12px;max-width:540px;aspect-ratio:9/16;border:1px solid rgba(177,164,255,.3);border-radius:20px;background:radial-gradient(ellipse at 50% 35%,rgba(120,101,255,.3),transparent 45%),radial-gradient(ellipse at 80% 90%,rgba(44,201,185,.16),transparent 35%),linear-gradient(155deg,#25213e,#111827 55%,#080b13);box-shadow:0 20px 60px #0006}.preview-stage:before,.preview-stage:after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(2px)}.preview-stage:before{width:65%;height:42%;left:-18%;bottom:8%;background:linear-gradient(130deg,rgba(112,94,255,.28),transparent)}.preview-stage:after{width:45%;height:65%;right:-16%;top:5%;background:linear-gradient(130deg,rgba(54,197,184,.18),transparent)}.preview-grain{position:absolute;inset:0;opacity:.16;background-image:radial-gradient(#fff 0.55px,transparent .7px);background-size:5px 5px;pointer-events:none}.preview-safe{position:relative;width:100%;padding:12%;min-height:100%;display:flex;flex-direction:column;justify-content:center;text-align:center}.preview-kicker{font-size:9px;letter-spacing:2px;color:#c8bdff}.preview-symbol{font-size:clamp(45px,8vw,78px);color:#c5baff;text-shadow:0 0 35px #9d8bff66;margin:20px 0}.preview-safe h3{font-size:clamp(21px,3vw,32px);line-height:1.12;letter-spacing:-.7px;margin:0 0 12px}.preview-safe p{font-size:13px;color:#c0c9dc;line-height:1.6}.preview-index{margin-top:28px;font-size:10px;letter-spacing:2px;color:#9faac2}.preview-controls{display:flex;align-items:center;justify-content:space-between;gap:8px}.inspector-card p:not(.muted){color:#e4e8f5;line-height:1.5;overflow-wrap:anywhere;font-size:13px}.inspector-empty{padding:24px 14px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:13px;line-height:1.6}.visual-storyboard{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px;margin-top:16px}.visual-frame{min-width:0;padding:8px;border:1px solid var(--line);border-radius:14px;background:rgba(8,12,22,.72);cursor:grab;transition:border-color .2s,transform .2s,background .2s}.visual-frame:hover{transform:translateY(-3px);border-color:#9483ff}.visual-frame.selected{border-color:#a99aff;background:rgba(116,97,255,.13);box-shadow:0 0 0 1px #9c8aff44}.visual-frame.dragging,.timeline-clip.dragging{opacity:.38}.frame-art{aspect-ratio:9/12;display:flex;flex-direction:column;justify-content:space-between;padding:12px;border-radius:9px;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,var(--frame-glow,rgba(121,102,255,.32)),transparent 55%),linear-gradient(155deg,#30304e,#151d2d 65%,#090d17)}.frame-art span{font-size:9px;letter-spacing:1.4px;color:#d2cbff}.frame-art b{font-size:13px;line-height:1.25;overflow-wrap:anywhere}.frame-meta{display:flex;justify-content:space-between;gap:5px;padding:9px 2px 2px;font-size:11px;color:var(--muted)}.timeline-ruler{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;letter-spacing:1px;padding:16px 3px 8px}.visual-timeline{display:flex;gap:7px;min-height:82px;padding:12px;border:1px solid var(--line);border-radius:14px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 48px),rgba(5,8,16,.65);overflow-x:auto}.timeline-clip{position:relative;flex:1 0 170px;min-width:170px;max-width:260px;display:flex;flex-direction:column;justify-content:center;gap:7px;padding:10px;border:1px solid rgba(163,148,255,.35);border-radius:10px;background:linear-gradient(135deg,rgba(110,91,255,.3),rgba(33,164,164,.18));cursor:grab}.timeline-clip.selected{border-color:#c0b4ff;box-shadow:inset 0 0 0 1px #b6a8ff55}.timeline-clip b{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.timeline-clip span{font-size:10px;color:#c2cce0}.timeline-clip .clip-handle{position:absolute;right:7px;top:6px;color:#d2caff;font-size:12px}.clip-range{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:6px}.clip-range label{font-size:9px;margin:2px 0 4px}.clip-range input,.clip-range select{padding:6px 7px;font-size:11px;min-width:0;width:100%}.timeline-empty{color:var(--muted);font-size:13px;padding:12px}.hide{display:none!important}
+@media(max-width:760px){.editor-layout{grid-template-columns:1fr}.preview-stage{min-height:300px;max-height:60vh}.visual-storyboard{grid-template-columns:repeat(2,minmax(0,1fr))}.editor-heading{align-items:center}.editor-heading .btn{padding:9px 10px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){.visual-frame,.timeline-clip{transition:none}}@media(max-width:680px){body{padding-bottom:calc(24px + env(safe-area-inset-bottom))}header{padding-top:calc(10px + env(safe-area-inset-top));gap:8px}.brand{font-size:21px}.status{max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hero .actions .btn{min-height:44px}.tabs{overscroll-behavior-x:contain}.tabs button,.btn{min-height:42px;touch-action:manipulation}input,textarea,select{font-size:16px;min-height:44px}textarea{min-height:110px}.scenehead{align-items:flex-start}.preview-controls .btn{min-height:42px}footer{padding-bottom:calc(24px + env(safe-area-inset-bottom))}}
+</style></head><body>
+<header><div><div class="brand">goflow<span>.ai</span></div><div class="muted">AI VIDEO STUDIO · CREATE WITHOUT LIMITS</div></div><div style="display:flex;align-items:center;gap:8px"><button class="btn subtle" id="installAppBtn" type="button" hidden>Install app</button><div class="status" id="saveStatus">LOCAL DRAFT READY</div></div></header>
+<main>
+<section class="hero"><div class="eyebrow">✦ YOUR AI CREATIVE WORKSPACE</div><h1>Imagine it. Shape it. Bring every frame to life.</h1><p class="muted">Build your brief, storyboard, shot prompts, style guide and edit plan. This release is a local-first production planner; connected AI generation and rendering are not yet enabled.</p><div class="actions"><button class="btn primary" id="saveBtn">Save draft</button><button class="btn" id="exportBtn">Export project JSON</button><button class="btn" id="importBtn">Import project</button><input id="importFile" type="file" accept="application/json" hidden></div></section>
+<nav class="tabs"><button class="active" data-tab="project">Project</button><button data-tab="visual-editor">Visual editor</button><button data-tab="storyboard">Storyboard</button><button data-tab="ai-production">AI production</button><button data-tab="style">Style guide</button><button data-tab="timeline">Edit plan</button><button data-tab="quality">Quality & tools</button></nav>
+<section id="project" class="pane"><div class="grid"><div class="card"><h2>Project brief</h2><p class="muted">Define the story and delivery target.</p><label>Project title</label><input id="title" value="The Last Phone Call"><div class="row"><div><label>Language</label><select id="language"><option>Tamil</option><option>English</option><option>Hindi</option></select></div><div><label>Aspect ratio</label><select id="ratio"><option>9:16 · Shorts/Reels</option><option>16:9 · YouTube</option><option>1:1 · Square</option></select></div><div><label>Duration (sec)</label><input id="duration" type="number" min="5" max="3600" value="55"></div></div><label>Story / narration script</label><textarea id="script" placeholder="Paste your complete story or narration..."></textarea></div><div class="card"><h2>Character continuity</h2><p class="muted">Keep appearance, wardrobe and location consistent across shots.</p><label>Main character bible</label><textarea id="character" placeholder="Age, appearance, clothing, defining details..."></textarea><label>Locations & props</label><textarea id="locations" placeholder="Locations, key props, time of day..."></textarea><label>Creative direction</label><textarea id="direction" placeholder="Mood, pacing, emotional arc, visual intention..."></textarea></div></div><div class="card"><h2>Reference material</h2><p class="muted">Add a reference URL or select a local video for your own workflow notes.</p><label>Reference video URL</label><input id="referenceUrl" type="url" placeholder="https://..."><label>Local reference file (not uploaded)</label><input id="referenceFile" type="file" accept="video/*"><p class="notice">Reference analysis is not connected in this build. Use only material you have permission to analyse. Do not reuse reference footage, audio, logos or exact designs in exports.</p></div></section>
+<section id="ai-production" class="pane hide">
+<div class="card"><h2>AI story planner</h2><p class="muted">Create an editable scene plan through your secured backend. Without a configured language model, the API returns an offline planning scaffold—not generated story content.</p><div class="actions"><button class="btn primary" id="planStoryBtn">Build story & storyboard</button><button class="btn" id="refreshProvidersBtn">Check AI provider readiness</button></div><p class="muted" id="storyPlanStatus">Ready. Enter your story idea in Project brief and configure the backend URL and API key.</p><div id="providerReadiness" class="list"></div></div>
+<div class="card"><h2>Reference-video motion transfer</h2><p class="muted">Prepare your own character photo and driving/reference video for the local Wan 2.2 Animate workflow. This panel checks readiness and uploads inputs only; it does not start model inference.</p><div class="row"><div><label for="motionCharacterImage">Character reference photo</label><input id="motionCharacterImage" type="file" accept="image/png,image/jpeg,image/webp"></div><div><label for="motionDrivingVideo">Driving/reference video</label><input id="motionDrivingVideo" type="file" accept="video/mp4,video/webm,video/quicktime"></div></div><div class="actions"><button class="btn" id="checkMotionReadiness">Check local motion engine</button><button class="btn primary" id="uploadMotionInputs">Upload reference assets</button></div><p class="muted" id="motionReadinessStatus">Not checked. Start your local ComfyUI service, then check readiness.</p><div id="motionReadinessDetails" class="list"></div><div class="actions"><button class="btn" id="analyzeReferenceBtn" disabled>Extract reference frames</button><button class="btn primary" id="saveReferenceMapBtn" disabled>Save shot map</button><button class="btn" id="previewReferenceMapBtn" disabled>Preview full sequence (360p)</button><button class="btn" id="renderReferenceMapBtn" disabled>Render final 720p MP4</button></div><p class="muted" id="referenceRenderStatus">Local cinematic still-to-video render · selected narration and music tracks are mixed in · no AI motion transfer.</p><p class="muted" id="referenceAnalysisStatus">Upload a reference video to enable frame analysis.</p><div id="referenceFrameMap" class="grid"></div>
+<div class="card" style="margin-top:16px">
+ <h3>Character library</h3>
+ <p class="muted">Create a reusable character bible from your descriptions and imported Studio photos. Assign it to each reference shot to build consistent prompts.</p>
+ <div class="row">
+  <div><label for="characterProfileName">Character name</label><input id="characterProfileName" maxlength="100" placeholder="Lead character"></div>
+  <div><label for="characterReferenceImage">Reference image from Studio media</label><select id="characterReferenceImage"><option value="">No image selected</option></select></div>
+ </div>
+ <label for="characterIdentity">Identity (required)</label><textarea id="characterIdentity" maxlength="1200" placeholder="A 30-year-old Tamil man..."></textarea>
+ <div class="row">
+  <div><label for="characterAppearance">Fixed appearance</label><textarea id="characterAppearance" maxlength="1600" placeholder="Face shape, hairstyle, skin tone, build..."></textarea></div>
+  <div><label for="characterWardrobe">Wardrobe</label><textarea id="characterWardrobe" maxlength="1000" placeholder="Clothing and accessories to preserve..."></textarea></div>
+ </div>
+ <label for="characterContinuity">Continuity rules (one per line)</label><textarea id="characterContinuity" placeholder="Keep the same hairstyle&#10;Preserve facial features"></textarea>
+ <label for="characterNegative">Avoid</label><textarea id="characterNegative" maxlength="1000" placeholder="No face shape changes, no unexpected glasses..."></textarea>
+ <div class="actions"><button class="btn" id="refreshCharacterLibrary">Refresh characters & images</button><button class="btn primary" id="createCharacterProfile">Save character</button></div>
+ <p class="muted" id="characterLibraryStatus">Load your local Studio character library.</p>
+</div>
+<div class="actions"><button class="btn primary" id="buildShotPromptsBtn" disabled>Build character-consistent shot prompts</button></div>
+<p class="muted" id="shotPromptStatus">Save a shot map first, then build prompts.</p>
+<p class="notice">Uploads go only to your configured local ComfyUI instance. Reference video limit: 100 MB. No cloud GPU, paid API or automatic model download is used.</p> Reference video limit: 100 MB. No cloud GPU, paid API or automatic model download is used.</p></div>
+<div class="card" id="localWorkflowRunner">
+ <h2>Local AI workflow runner</h2>
+ <p class="muted">Run installed ComfyUI API workflows on your own machine. Jobs are submitted to your configured local ComfyUI server, and completed outputs are imported into the Studio media library.</p>
+ <div class="actions"><button class="btn" id="refreshLocalWorkflows">Check ComfyUI &amp; workflows</button></div>
+ <p class="muted" id="localWorkflowStatus">Enter your backend URL and API key, then check local ComfyUI.</p>
+ <div id="localWorkflowHardware" class="notice">Local-only execution. Your Intel Iris Xe laptop is not suitable for the large FLUX, music or video model packs listed here. This panel does not download models or use cloud inference.</div>
+ <label for="localWorkflowSelect">Installed workflow</label><select id="localWorkflowSelect"><option value="">Check local workflows first</option></select>
+ <p class="muted" id="localWorkflowDescription"></p>
+ <div id="localWorkflowModels"></div>
+ <div id="localWorkflowInputs" class="grid"></div>
+ <div class="actions"><button class="btn primary" id="runLocalWorkflow" disabled>Run on local ComfyUI</button><button class="btn" id="refreshLocalJob" disabled>Refresh job status</button></div>
+ <p class="muted" id="localWorkflowJobStatus">No local generation job submitted.</p>
+ <div id="localWorkflowOutputs"></div>
+</div>
+<div class="card"><h2>Scene generation request</h2><p class="muted">Submit an image or video request for a selected storyboard scene. Mock mode only tests orchestration and does not create media.</p><div class="row"><div><label>Scene number</label><input id="generationSceneNumber" type="number" min="1" value="1"></div><div><label>Asset type</label><select id="generationMediaType"><option value="image">Image</option><option value="video">Video</option></select></div></div><div class="actions"><button class="btn primary" id="submitGenerationBtn">Submit generation request</button></div><p class="muted" id="generationStatus">No generation request submitted.</p></div>
+</section>
+<section id="visual-editor" class="pane hide">
+<div class="editor-layout">
+ <div class="card preview-card">
+  <div class="editor-heading"><div><h2>Preview canvas</h2><p class="muted">A live composition preview of your selected shot plan — not generated footage.</p></div><span class="pill" id="previewShotCount">0 SHOTS</span></div>
+  <div class="preview-stage" id="previewStage"><video id="mediaPreview" class="media-preview hide" controls playsinline preload="metadata"></video><div class="preview-grain" id="previewGrain"></div><div class="preview-safe"><span class="preview-kicker">GOFLOW · STORYBOARD PREVIEW</span><div class="preview-symbol">✦</div><h3 id="previewTitle">Your story starts here</h3><p id="previewDescription">Add a shot in Storyboard to see it here.</p><span class="preview-index" id="previewIndex">SHOT 00</span></div></div>
+  <div class="preview-controls"><div class="preview-media-actions"><button class="btn subtle" id="showSourcePreview" disabled>Source</button><button class="btn subtle" id="showRenderPreview" disabled>Rendered</button></div><div><button class="btn subtle" id="previousShot">← Previous</button> <button class="btn subtle" id="nextShot">Next →</button></div></div><p class="muted" id="previewMediaStatus">Storyboard composition preview</p>
+ </div>
+ <div class="card inspector-card"><h2>Shot inspector</h2><p class="muted">Select a storyboard card or timeline clip to inspect its details.</p><div class="inspector-empty" id="inspectorEmpty">Choose a shot to view its camera, duration and prompt.</div><div id="shotInspector" class="hide"><label>Shot description</label><p id="inspectorDescription"></p><label>Camera direction</label><p id="inspectorCamera"></p><label>Generation prompt</label><p id="inspectorPrompt"></p><label>Continuity notes</label><p id="inspectorContinuity"></p><label>Duration</label><p id="inspectorDuration"></p><button class="btn" id="editSelectedShot">Edit in Storyboard</button></div></div>
+</div>
+<div class="card"><div class="editor-heading"><div><h2>Generated media library</h2><p class="muted">Load completed local ComfyUI outputs, preview them, and attach one to the selected storyboard shot.</p></div><div class="actions"><button class="btn" id="refreshStudioMedia">Refresh assets</button><button class="btn primary" id="renderStudioTimeline">Render MP4</button></div></div><div class="card" style="margin:16px 0"><h3>Local Tamil voiceover</h3><p class="muted">Generate narration on your own backend using an installed local Tamil voice. No cloud TTS calls.</p><label for="voiceoverText">Narration script</label><textarea id="voiceoverText" maxlength="5000" placeholder="இரவு பன்னிரண்டு மணி. அந்த தொலைபேசி மீண்டும் ஒலித்தது..."></textarea><div class="row"><div><label for="voiceoverEngine">Speech engine</label><select id="voiceoverEngine"><option value="auto">Auto (Piper first)</option><option value="piper">Piper local model</option><option value="espeak">eSpeak Tamil</option></select></div><div><label for="voiceoverVoice">Voice ID</label><input id="voiceoverVoice" value="ta" maxlength="80"></div><div><label for="voiceoverSpeed">Speech speed</label><input id="voiceoverSpeed" type="number" min="80" max="250" value="145"></div></div><button class="btn primary" id="generateVoiceover">Generate local voiceover</button><p class="muted" id="voiceoverStatus">Requires a locally installed Tamil TTS engine and voice model.</p></div><div class="row"><div><label for="studioVoiceTrack">Narration track</label><select id="studioVoiceTrack"><option value="">No narration</option></select></div><div><label for="studioAudioTrack">Background music / audio bed</label><select id="studioAudioTrack"><option value="">No audio bed</option></select></div><div><label for="studioRenderPreset">Render quality</label><select id="studioRenderPreset"><option value="veryfast" selected>Fast 720p preview (recommended)</option><option value="medium">Balanced</option><option value="slow">Cinematic quality (slow)</option></select></div></div><p class="muted" id="studioMediaStatus">Connect your backend and load generated assets.</p><p class="muted" id="studioRenderStatus">Attach media to every shot, then render your sequence.</p><a class="btn hide" id="studioRenderDownload" href="#" download>Download rendered MP4</a><div id="studioMediaItems" class="list"></div></div>
+<div class="card"><div class="editor-heading"><div><h2>Storyboard frames</h2><p class="muted">Select a frame to preview it. Drag cards to reorder your sequence.</p></div><button class="btn primary" id="editorAddShot">＋ Add shot</button></div><div id="visualStoryboard" class="visual-storyboard"></div></div>
+<div class="card"><div class="editor-heading"><div><h2>Interactive timeline</h2><p class="muted">Drag clips left or right to change shot order. Timing follows each storyboard shot.</p></div><span class="pill" id="visualTimelineDuration">0 SEC</span></div><div class="timeline-ruler"><span>00:00</span><span>SHOT SEQUENCE</span><span id="timelineEndLabel">00:00</span></div><div id="visualTimeline" class="visual-timeline"></div><p class="notice">This workspace edits the storyboard plan and timing order. It does not yet display source-video frames or perform frame-accurate trimming.</p></div>
+</section>
+<section id="storyboard" class="pane hide"><div class="card"><div class="scenehead"><div><h2>Storyboard & shot builder</h2><p class="muted">Create individual shots with prompt, camera direction and continuity notes.</p></div><button class="btn primary" id="addScene">＋ Add shot</button></div><div id="scenes"></div></div></section>
+<section id="style" class="pane hide"><div class="card"><h2>Style intelligence</h2><p class="muted">Draft an editable STYLE.md from your approved creative direction and observations. This is not automatic reference-video analysis.</p><label>Visual language</label><textarea id="visualRules" placeholder="Lighting, palette, lens feel, framing, texture..."></textarea><label>Editing & pacing rules</label><textarea id="editRules" placeholder="Shot length, transitions, pauses, rhythm..."></textarea><label>Caption & motion rules</label><textarea id="captionRules" placeholder="Font, safe margins, animation, emphasis..."></textarea><label>Audio rules</label><textarea id="audioRules" placeholder="Voice tone, ambience, music rights and mix..."></textarea><div class="actions"><button class="btn primary" id="styleExport">Download STYLE.md draft</button><button class="btn" id="approveStyle">Mark style guide approved</button></div><p class="muted" id="styleApproval">Style guide not yet approved.</p></div></section>
+<section id="timeline" class="pane hide"><div class="grid"><div class="card"><h2>Planned edit timeline</h2><p class="muted">An editable shot order and timing plan. This is not a rendered preview.</p><div id="timelineRows" class="list"></div></div><div class="card"><h2>Production summary</h2><div class="metric" id="totalTime">0s</div><p class="muted">Total planned shot duration</p><div class="item"><span>Shots</span><b id="shotCount">0</b></div><div class="item"><span>Target</span><b id="targetTime">55s</b></div><div class="item"><span>Difference</span><b id="timeDiff">-55s</b></div><p class="notice">Adjust shot durations to match the target. Preserve meaningful pauses and story clarity when proposing cuts.</p></div></div></section>
+<section id="quality" class="pane hide"><div class="grid"><div class="card"><h2>Tool readiness</h2><p class="muted">Status remains untested until a real version check and test run have occurred.</p><div id="tools" class="list"></div></div><div class="card"><h2>Production quality gates</h2><div class="list"><div class="item"><span>Script & Unicode validation</span><b class="pill">Planned</b></div><div class="item"><span>Shot timing & continuity</span><b class="pill">Manual review</b></div><div class="item"><span>Provider job & asset integrity</span><b class="pill">Not connected</b></div><div class="item"><span>Audio clipping & sync</span><b class="pill">Not tested</b></div><div class="item"><span>Codec, resolution & frame rate</span><b class="pill">Not tested</b></div><div class="item"><span>Captions & safe margins</span><b class="pill">Not tested</b></div><div class="item"><span>Black frames, silence & playback</span><b class="pill">Not tested</b></div><div class="item"><span>Human approval before publishing</span><b class="pill">Required</b></div></div></div></div><div class="card"><h2>Render a source video</h2><p class="muted">Upload a video you own, trim it, and create a new MP4. The original file is kept unchanged.</p><label>Source video</label><input id="renderFile" type="file" accept="video/mp4,video/quicktime,video/x-matroska,video/webm,video/x-m4v"><div class="row"><div><label>Start (seconds)</label><input id="renderStart" type="number" min="0" step="0.1" value="0"></div><div><label>Duration (seconds)</label><input id="renderDuration" type="number" min="0.1" step="0.1" placeholder="Full video"></div><div><label>Render preset</label><select id="renderPreset"><option value="fast">Fast</option><option value="balanced" selected>Balanced</option><option value="quality">Quality</option></select></div></div><div class="actions"><button class="btn" id="mapStoryboardCuts" disabled>Map storyboard timings to source</button><button class="btn primary" id="uploadRenderBtn">Upload & prepare render</button><button class="btn" id="startRenderBtn" disabled>Render edited sequence</button></div><p class="muted">Map storyboard timings after uploading a source. Then adjust each shot's source In/Out points in the Visual editor timeline. The renderer joins those ranges in storyboard order.</p><p class="muted" id="renderStatus">No source video uploaded.</p><div id="renderOutput"></div></div><div class="card"><h2>Backend connection</h2><p class="muted">Codespaces port 3000 automatically connects to its matching port 8000. Otherwise enter your backend HTTPS URL.</p><label>Backend URL</label><input id="apiUrl" value="" placeholder="Auto-detected from Codespaces port 3000"><label>Backend API key</label><input id="apiKey" type="password" autocomplete="off" placeholder="Paste the key from ~/.goflow/codespaces-api-key"><p class="notice">The key is kept only in this browser tab and sent to your backend over HTTPS. It is not saved in project exports or local autosave. Never share it.</p><div class="actions"><button class="btn" id="healthBtn">Check API health</button></div><p class="muted" id="healthResult">Not checked.</p></div><p class="notice">Never put provider API keys in this browser app. Keep secrets on the backend. Never overwrite source footage, use rights-cleared music, or auto-publish without human approval.</p></section>
+</main><footer>goflow.ai · Local-first project planning preview · No AI provider, media worker or renderer is represented as connected until tested.</footer>
+<script>
+const $=id=>document.getElementById(id), fields=['title','language','ratio','duration','script','character','locations','direction','referenceUrl','visualRules','editRules','captionRules','audioRules'];let scenes=[],approved=false;
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function snapshot(){const d={};fields.forEach(k=>d[k]=$(k).value);d.scenes=scenes;d.styleApproved=approved;d.updatedAt=new Date().toISOString();return d}
+function setStatus(t){$('saveStatus').textContent=t}
+function save(silent=false){try{localStorage.setItem('goflow-project-v2',JSON.stringify(snapshot()));setStatus('SAVED ON THIS DEVICE');if(!silent)alert('Project draft saved on this device.')}catch(e){setStatus('SAVE FAILED');if(!silent)alert('Could not save locally. Export your project JSON as a backup.')}}
+function renderScenes(){const root=$('scenes');root.innerHTML=scenes.map((s,i)=>'<article class="scene"><div class="scenehead"><h3>Shot '+(i+1)+'</h3><button class="btn danger" data-remove="'+i+'">Remove</button></div><div class="row"><div><label>Duration (sec)</label><input type="number" min="1" max="180" data-i="'+i+'" data-k="duration" value="'+escapeHtml(s.duration)+'"></div><div><label>Camera / movement</label><input data-i="'+i+'" data-k="camera" value="'+escapeHtml(s.camera)+'" placeholder="Slow push-in, handheld..."></div><div><label>Shot size</label><select data-i="'+i+'" data-k="shot"><option '+(s.shot==='Wide'?'selected':'')+'>Wide</option><option '+(s.shot==='Medium'?'selected':'')+'>Medium</option><option '+(s.shot==='Close-up'?'selected':'')+'>Close-up</option><option '+(s.shot==='Extreme close-up'?'selected':'')+'>Extreme close-up</option></select></div></div><label>Scene description</label><textarea data-i="'+i+'" data-k="desc">'+escapeHtml(s.desc)+'</textarea><label>Generation prompt</label><textarea data-i="'+i+'" data-k="prompt">'+escapeHtml(s.prompt)+'</textarea><label>Continuity notes</label><input data-i="'+i+'" data-k="continuity" value="'+escapeHtml(s.continuity)+'" placeholder="Same actor, clothing, prop..."></article>').join('')||'<p class="muted">No shots yet. Add your first shot.</p>';root.querySelectorAll('[data-i]').forEach(el=>el.addEventListener('input',e=>{const s=scenes[+e.target.dataset.i],k=e.target.dataset.k;s[k]=k==='duration'?Math.max(1,Number(e.target.value)||1):e.target.value;renderTimeline();save(true)}));root.querySelectorAll('[data-remove]').forEach(el=>el.onclick=()=>{scenes.splice(+el.dataset.remove,1);renderScenes();save(true)}) ;renderTimeline();renderVisualEditor()}
+function renderTimeline(){const total=scenes.reduce((a,s)=>a+(Number(s.duration)||0),0),target=Number($('duration').value)||0;$('timelineRows').innerHTML=scenes.map((s,i)=>'<div class="item"><span>'+String(i+1).padStart(2,'0')+' · '+escapeHtml(s.desc||'Untitled shot')+'</span><b>'+Number(s.duration||0)+'s</b></div>').join('')||'<p class="muted">Add shots to create your edit plan.</p>';$('totalTime').textContent=total+'s';$('shotCount').textContent=scenes.length;$('targetTime').textContent=target+'s';$('timeDiff').textContent=(total-target>0?'+':'')+(total-target)+'s'}
+
+let selectedVisualShot=0;
+function selectVisualShot(i){selectedVisualShot=Math.max(0,Math.min(i,scenes.length-1));renderVisualEditor()}
+function moveShot(from,to){if(from===to||from<0||to<0||from>=scenes.length||to>=scenes.length)return;const [shot]=scenes.splice(from,1);scenes.splice(to,0,shot);selectedVisualShot=to;renderScenes();save(true)}
+function renderVisualEditor(){const count=scenes.length;const shot=scenes[selectedVisualShot];$('previewShotCount').textContent=count+' SHOTS';$('visualTimelineDuration').textContent=scenes.reduce((a,s)=>a+(Number(s.duration)||0),0)+' SEC';const total=scenes.reduce((a,s)=>a+(Number(s.duration)||0),0);const mm=Math.floor(total/60),ss=String(total%60).padStart(2,'0');$('timelineEndLabel').textContent=String(mm).padStart(2,'0')+':'+ss;
+$('previewTitle').textContent=shot?(shot.desc||'Untitled shot'):'Your story starts here';$('previewDescription').textContent=shot?(shot.camera||shot.prompt||'Add camera direction and a generation prompt in Storyboard.'):'Add a shot in Storyboard to see it here.';$('previewIndex').textContent=shot?'SHOT '+String(selectedVisualShot+1).padStart(2,'0'):'SHOT 00';$('previewCounter').textContent=shot?'Shot '+(selectedVisualShot+1)+' of '+count:'No shot selected';$('previousShot').disabled=!count||selectedVisualShot===0;$('nextShot').disabled=!count||selectedVisualShot===count-1;
+$('inspectorEmpty').classList.toggle('hide',!!shot);$('shotInspector').classList.toggle('hide',!shot);if(shot){$('inspectorDescription').textContent=shot.desc||'—';$('inspectorCamera').textContent=shot.camera||'—';$('inspectorPrompt').textContent=shot.prompt||'—';$('inspectorContinuity').textContent=shot.continuity||'—';$('inspectorDuration').textContent=(shot.duration||0)+' seconds'}
+$('visualStoryboard').innerHTML=scenes.map((s,i)=>'<div class="visual-frame '+(i===selectedVisualShot?'selected':'')+'" draggable="true" data-frame="'+i+'"><div class="frame-art" style="--frame-glow:'+(i%2?'rgba(44,197,184,.28)':'rgba(121,102,255,.32)')+'"><span>FRAME '+String(i+1).padStart(2,'0')+'</span><b>'+escapeHtml(s.desc||'Untitled shot')+'</b></div><div class="frame-meta"><span>'+escapeHtml(s.shot||'Medium')+'</span><b>'+Number(s.duration||0)+'s</b></div></div>').join('')||'<div class="timeline-empty">No storyboard frames yet. Add your first shot.</div>';
+$('visualTimeline').innerHTML=scenes.map((s,i)=>'<div class="timeline-clip '+(i===selectedVisualShot?'selected':'')+'" draggable="true" data-clip="'+i+'"><span class="clip-handle">⠿</span><b>'+String(i+1).padStart(2,'0')+' · '+escapeHtml(s.desc||'Untitled shot')+'</b><span>'+Number(s.duration||0)+' sec planned · '+(s.generatedMedia?'MEDIA ATTACHED':'NO MEDIA')+'</span><div class="clip-range"><div><label>Source in (s)</label><input type="number" min="0" step="0.1" data-range-index="'+i+'" data-range-field="sourceIn" value="'+(Number.isFinite(Number(s.sourceIn))&&s.sourceIn!==null?s.sourceIn:'')+'" placeholder="0.0"></div><div><label>Source out (s)</label><input type="number" min="0.1" step="0.1" data-range-index="'+i+'" data-range-field="sourceOut" value="'+(Number.isFinite(Number(s.sourceOut))&&s.sourceOut!==null?s.sourceOut:'')+'" placeholder="End"></div><div><label>Image motion</label><select data-motion-index="'+i+'"><option value="zoom_in" '+((s.motion||'zoom_in')==='zoom_in'?'selected':'')+'>Zoom in</option><option value="zoom_out" '+(s.motion==='zoom_out'?'selected':'')+'>Zoom out</option><option value="pan_left" '+(s.motion==='pan_left'?'selected':'')+'>Pan left</option><option value="pan_right" '+(s.motion==='pan_right'?'selected':'')+'>Pan right</option><option value="static" '+(s.motion==='static'?'selected':'')+'>Static</option></select></div></div></div>').join('')||'<div class="timeline-empty">Your shot timeline will appear here.</div>';
+[['visualStoryboard','frame'],['visualTimeline','clip']].forEach(([id,key])=>{const root=$(id);root.querySelectorAll('[data-'+key+']').forEach(el=>{const i=Number(el.dataset[key]);el.addEventListener('click',()=>selectVisualShot(i));el.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',String(i));el.classList.add('dragging')});el.addEventListener('dragend',()=>el.classList.remove('dragging'));el.addEventListener('dragover',e=>e.preventDefault());el.addEventListener('drop',e=>{e.preventDefault();moveShot(Number(e.dataTransfer.getData('text/plain')),i)})})});const root=$('visualTimeline');root.querySelectorAll('[data-range-index]').forEach(input=>{input.addEventListener('click',e=>e.stopPropagation());input.addEventListener('dragstart',e=>e.preventDefault());input.addEventListener('input',e=>{const item=scenes[Number(e.target.dataset.rangeIndex)];item[e.target.dataset.rangeField]=e.target.value===''?null:Number(e.target.value);save(true)})});root.querySelectorAll('[data-motion-index]').forEach(input=>{input.addEventListener('click',e=>e.stopPropagation());input.addEventListener('change',e=>{scenes[Number(e.target.dataset.motionIndex)].motion=e.target.value;save(true)})});
+}
+let studioMediaCache=[];
+$('refreshStudioMedia').onclick=refreshStudioMedia;
+async function refreshStudioMedia(){
+ const status=$('studioMediaStatus'),root=$('studioMediaItems'),button=$('refreshStudioMedia');
+ if(!status||!root)return;
+ if(button)button.disabled=true;status.textContent='Loading generated assets…';
+ try{
+  const data=await studioApi('/studio/media');
+  studioMediaCache=Array.isArray(data.items)?data.items:[];
+  root.innerHTML=studioMediaCache.map((item,i)=>'<div class="item"><div><b>'+escapeHtml(item.filename)+'</b><div class="muted">'+escapeHtml(item.media_type)+' · '+Math.round(item.size_bytes/1024)+' KB</div></div><div class="actions"><button class="btn" data-preview-media="'+i+'">Preview</button><button class="btn primary" data-attach-media="'+i+'">Attach to selected shot</button></div></div>').join('')||'<p class="muted">No generated assets found yet. Complete a local ComfyUI job first.</p>';
+  root.querySelectorAll('[data-preview-media]').forEach(b=>b.onclick=()=>previewStudioMedia(studioMediaCache[Number(b.dataset.previewMedia)]));
+  root.querySelectorAll('[data-attach-media]').forEach(b=>b.onclick=()=>attachStudioMedia(studioMediaCache[Number(b.dataset.attachMedia)]));
+  const audioOptions=studioMediaCache.filter(x=>x.media_type==='audio').map(x=>'<option value="'+escapeHtml(x.id)+'">'+escapeHtml(x.filename)+'</option>').join('');
+  const audio=$('studioAudioTrack'),voice=$('studioVoiceTrack');
+  if(audio)audio.innerHTML='<option value="">No audio bed</option>'+audioOptions;
+  if(voice)voice.innerHTML='<option value="">No narration</option>'+audioOptions;
+  status.textContent=studioMediaCache.length+' generated asset(s) available in local Studio storage.';
+ }catch(e){status.textContent='Could not load generated assets: '+e.message}
+ finally{if(button)button.disabled=false}
+}
+function previewStudioMedia(item){
+ if(!item)return;
+ const video=$('mediaPreview'),stage=$('previewStage');
+ if(item.media_type==='video'){
+  video.src=apiBase()+item.url;video.classList.remove('hide');$('previewGrain').classList.add('hide');
+  $('previewMediaStatus').textContent='Generated video: '+item.filename;
+ }else{
+  video.pause();video.classList.add('hide');$('previewGrain').classList.remove('hide');
+  let img=stage.querySelector('[data-studio-image]');
+  if(!img){img=document.createElement('img');img.dataset.studioImage='1';img.className='media-preview';img.alt='Generated image preview';stage.appendChild(img)}
+  img.src=apiBase()+item.url;$('previewMediaStatus').textContent='Generated image: '+item.filename;
+ }
+}
+function attachStudioMedia(item){
+ const shot=scenes[selectedVisualShot];if(!shot){$('studioMediaStatus').textContent='Add or select a storyboard shot before attaching media.';return}
+ shot.generatedMedia={id:item.id,filename:item.filename,media_type:item.media_type,url:item.url};
+ save(true);renderVisualEditor();$('studioMediaStatus').textContent=item.filename+' attached to shot '+(selectedVisualShot+1)+'.';
+ previewStudioMedia(item);
+}
+
+$('generateVoiceover').onclick=async()=>{
+ const button=$('generateVoiceover'),status=$('voiceoverStatus'),text=$('voiceoverText').value.trim();
+ if(!text){status.textContent='Enter a narration script first.';return}
+ button.disabled=true;status.textContent='Synthesizing speech locally…';
+ try{
+  const result=await studioApi('/studio/voiceovers',{method:'POST',body:JSON.stringify({
+   text,engine:$('voiceoverEngine').value,voice:$('voiceoverVoice').value.trim(),
+   speed:Number($('voiceoverSpeed').value)||145
+  })});
+  await refreshStudioMedia();
+  $('studioVoiceTrack').value=result.media_id;
+  status.textContent='Voiceover created · '+result.engine+' · '+Math.round(result.size_bytes/1024)+' KB. Selected as narration track.';
+ }catch(e){status.textContent='Voiceover failed: '+e.message}
+ finally{button.disabled=false}
+};
+$('renderStudioTimeline').onclick=renderStudioTimeline;
+let activeStudioRender=null;
+async function renderStudioTimeline(){
+ const status=$('studioRenderStatus'),button=$('renderStudioTimeline');
+ const clips=scenes.map(scene=>({scene,asset:scene.generatedMedia})).filter(x=>x.asset);
+ if(!scenes.length){status.textContent='Create storyboard shots before rendering.';return}
+ if(clips.length!==scenes.length){status.textContent='Attach a generated image or video to every storyboard shot before rendering.';return}
+ const payload={
+  clips:clips.map(({scene,asset})=>({media_id:asset.id,duration:Number(scene.duration)||5,source_in:Number(scene.sourceIn)||0,source_out:scene.sourceOut==null||scene.sourceOut===''?null:Number(scene.sourceOut),motion:scene.motion||'zoom_in'})),
+  audio_media_id:null,
+  audio_tracks:[
+   $('studioVoiceTrack').value?{media_id:$('studioVoiceTrack').value,start_seconds:0,volume:1,loop:false}:null,
+   $('studioAudioTrack').value?{media_id:$('studioAudioTrack').value,start_seconds:0,volume:0.18,loop:true}:null
+  ].filter(Boolean),
+  width:720,height:1280,preset:$('studioRenderPreset').value,crf:22
+ };
+ button.disabled=true;$('studioRenderDownload').classList.add('hide');status.textContent='Submitting local FFmpeg composition…';
+ try{
+  const job=await studioApi('/studio/renders',{method:'POST',body:JSON.stringify(payload)});
+  activeStudioRender=job.render_id;status.textContent='Render queued. Waiting for local FFmpeg…';
+  pollStudioRender(job.render_id);
+ }catch(e){status.textContent='Render could not start: '+e.message;button.disabled=false}
+}
+async function pollStudioRender(id){
+ const button=$('renderStudioTimeline'),status=$('studioRenderStatus');
+ try{
+  const job=await studioApi('/studio/renders/'+id);
+  if(job.status==='completed'){
+   status.textContent='Render complete · '+Number(job.result?.duration_seconds||0).toFixed(1)+' sec · '+job.result?.width+'×'+job.result?.height;
+   const link=$('studioRenderDownload');link.href=apiBase()+'/api/v1/studio/renders/'+id+'/output';link.classList.remove('hide');button.disabled=false;return;
+  }
+  if(job.status==='failed'){status.textContent='Render failed: '+(job.error||'Unknown FFmpeg error');button.disabled=false;return}
+  status.textContent='Rendering locally… '+job.progress+'%';
+  setTimeout(()=>pollStudioRender(id),2000);
+ }catch(e){status.textContent='Could not check render status: '+e.message;button.disabled=false}
+}
+$('previousShot').onclick=()=>selectVisualShot(selectedVisualShot-1);$('nextShot').onclick=()=>selectVisualShot(selectedVisualShot+1);$('editorAddShot').onclick=()=>{addScene();selectVisualShot(scenes.length-1)};$('editSelectedShot').onclick=()=>{document.querySelector('[data-tab="storyboard"]').click();const el=$('scenes').children[selectedVisualShot];if(el)el.scrollIntoView({behavior:'smooth',block:'center'})};
+function addScene(){scenes.push({duration:6,camera:'',shot:'Medium',desc:'',prompt:'',continuity:''});renderScenes();save(true)}
+function load(d){fields.forEach(k=>{if(d[k]!==undefined)$(k).value=d[k]});scenes=Array.isArray(d.scenes)?d.scenes:[];approved=!!d.styleApproved;$('styleApproval').textContent=approved?'Style guide marked approved.':'Style guide not yet approved.';renderScenes();setStatus('PROJECT LOADED')}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.pane').forEach(p=>p.classList.add('hide'));$(b.dataset.tab).classList.remove('hide');document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b))});
+$('addScene').onclick=addScene;$('saveBtn').onclick=()=>save();$('duration').addEventListener('input',renderTimeline);fields.forEach(k=>$(k).addEventListener('input',()=>{setStatus('UNSAVED CHANGES');renderTimeline()}));
+$('exportBtn').onclick=()=>download('goflow-project.json',JSON.stringify(snapshot(),null,2),'application/json');$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{load(JSON.parse(await f.text()));save(true)}catch(err){alert('This file is not a valid goflow project JSON.')}e.target.value=''};
+function download(name,content,type){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+$('styleExport').onclick=()=>{const d=snapshot(),md='# goflow.ai STYLE.md — '+(d.title||'Untitled project')+'\n\n## Visual language\n'+(d.visualRules||'To be defined')+'\n\n## Editing and pacing\n'+(d.editRules||'To be defined')+'\n\n## Captions and motion\n'+(d.captionRules||'To be defined')+'\n\n## Audio\n'+(d.audioRules||'To be defined')+'\n\n## Approval\n'+(approved?'Approved by creator':'Draft — creator approval required')+'\n';download('STYLE.md',md,'text/markdown')};
+$('approveStyle').onclick=()=>{approved=true;$('styleApproval').textContent='Style guide marked approved by creator on this device.';save(true)};
+
+let currentReferenceMediaId=null;
+let currentReferenceAnalysis=null;
+let currentReferenceShots=[];
+let studioCharacters=[];
+function renderReferenceShotMap(){
+ const root=$('referenceFrameMap');
+ if(!currentReferenceAnalysis){root.innerHTML='';return}
+ root.innerHTML=currentReferenceShots.map((shot,index)=>'<div class="card"><img src="'+escapeHtml(shot.url)+'" alt="Reference frame '+(index+1)+'" style="width:100%;aspect-ratio:9/16;object-fit:contain;background:#111;border-radius:10px"><p class="muted">Frame '+(index+1)+' · '+Number(shot.timestamp_seconds).toFixed(2)+' sec</p><label>Shot title</label><input data-shot="'+index+'" data-field="title" value="'+escapeHtml(shot.title||('Shot '+(index+1)))+'"><label>Duration (sec)</label><input type="number" min="0.5" max="60" step="0.5" data-shot="'+index+'" data-field="duration_seconds" value="'+Number(shot.duration_seconds||3)+'"><label>Camera direction</label><input data-shot="'+index+'" data-field="camera_direction" value="'+escapeHtml(shot.camera_direction||'Static')+'"><label>Assign character</label><select data-shot="'+index+'" data-field="character_id"><option value="">No character</option>'+studioCharacters.map(c=>'<option value="'+escapeHtml(c.character_id)+'" '+(shot.character_id===c.character_id?'selected':'')+'>'+escapeHtml(c.name)+'</option>').join('')+'</select><label>Visual notes</label><textarea data-shot="'+index+'" data-field="visual_notes">'+escapeHtml(shot.visual_notes||'')+'</textarea><label>Generation prompt</label><textarea data-shot="'+index+'" data-field="generation_prompt">'+escapeHtml(shot.generation_prompt||'')+'</textarea><div class="actions"><button class="btn" type="button" data-preview-shot="'+index+'">Preview shot</button><span class="muted" id="shotPreviewStatus'+index+'">Short 360p local preview</span></div><video id="shotPreviewVideo'+index+'" controls playsinline style="display:none;width:100%;max-height:420px;border-radius:10px;background:#000;margin-top:10px"></video><div class="actions"><button class="btn primary" type="button" data-export-shot="'+index+'">Export Wan workflow JSON</button><span class="muted" id="wanExportStatus'+index+'">Editable ComfyUI workflow · manual execution</span></div></div>').join('');
+ root.querySelectorAll('[data-shot][data-field]').forEach(el=>el.addEventListener('input',()=>{const s=currentReferenceShots[Number(el.dataset.shot)];s[el.dataset.field]=el.dataset.field==='duration_seconds'?Number(el.value):el.value;}));
+ root.querySelectorAll('[data-export-shot]').forEach(button=>button.addEventListener('click',()=>exportWanShotWorkflow(Number(button.dataset.exportShot))));
+ root.querySelectorAll('[data-preview-shot]').forEach(button=>button.addEventListener('click',()=>previewReferenceShot(Number(button.dataset.previewShot))));
+
+}
+$('analyzeReferenceBtn').onclick=async()=>{
+ if(!currentReferenceMediaId)return;
+ const button=$('analyzeReferenceBtn');button.disabled=true;$('referenceAnalysisStatus').textContent='Extracting frames and scanning visual cuts locally…';
+ try{
+  currentReferenceAnalysis=await studioApi('/studio/reference-videos/'+encodeURIComponent(currentReferenceMediaId)+'/analyze',{method:'POST'});
+  currentReferenceShots=currentReferenceAnalysis.frames.map((frame,index)=>({...frame,title:'Shot '+(index+1),duration_seconds:3,camera_direction:'Static',visual_notes:'',generation_prompt:''}));
+  renderReferenceShotMap();$('saveReferenceMapBtn').disabled=false;
+  $('referenceAnalysisStatus').textContent='Extracted '+currentReferenceAnalysis.sampled_frame_count+' frames · '+currentReferenceAnalysis.scene_cut_count+' candidate visual cuts. Review and edit each shot before saving.';
+ }catch(e){$('referenceAnalysisStatus').textContent='Frame analysis failed: '+e.message}
+ finally{button.disabled=false}
+};
+async function refreshCharacterLibrary(){
+ const status=$('characterLibraryStatus');status.textContent='Loading local character profiles and image library…';
+ try{
+  const [characters,media]=await Promise.all([studioApi('/studio/characters'),studioApi('/studio/media')]);
+  studioCharacters=characters.items||[];
+  const images=(media.items||[]).filter(item=>item.media_type==='image');
+  $('characterReferenceImage').innerHTML='<option value="">No image selected</option>'+images.map(item=>'<option value="'+escapeHtml(item.id)+'">'+escapeHtml(item.filename)+'</option>').join('');
+  status.textContent=studioCharacters.length+' saved character(s) · '+images.length+' imported image(s) available.';
+  renderReferenceShotMap();
+ }catch(e){status.textContent='Could not load character library: '+e.message}
+}
+$('refreshCharacterLibrary').onclick=refreshCharacterLibrary;
+$('createCharacterProfile').onclick=async()=>{
+ const button=$('createCharacterProfile'),status=$('characterLibraryStatus');
+ const name=$('characterProfileName').value.trim(),identity=$('characterIdentity').value.trim();
+ if(!name||!identity){status.textContent='Enter a character name and identity description.';return}
+ const referenceId=$('characterReferenceImage').value;
+ const payload={name,identity,appearance:$('characterAppearance').value.trim(),wardrobe:$('characterWardrobe').value.trim(),continuity_rules:$('characterContinuity').value.split('\n').map(x=>x.trim()).filter(Boolean),negative_guidance:$('characterNegative').value.trim(),reference_media_ids:referenceId?[referenceId]:[]};
+ button.disabled=true;status.textContent='Saving character bible locally…';
+ try{
+  const saved=await studioApi('/studio/characters',{method:'POST',body:JSON.stringify(payload)});
+  $('characterProfileName').value='';$('characterIdentity').value='';$('characterAppearance').value='';$('characterWardrobe').value='';$('characterContinuity').value='';$('characterNegative').value='';
+  await refreshCharacterLibrary();status.textContent='Saved character: '+saved.name+' · '+saved.character_id;
+ }catch(e){status.textContent='Could not save character: '+e.message}
+ finally{button.disabled=false}
+};
+$('buildShotPromptsBtn').onclick=async()=>{
+ const button=$('buildShotPromptsBtn'),status=$('shotPromptStatus');
+ if(!currentReferenceMediaId||!currentReferenceAnalysis||!currentReferenceShots.length){status.textContent='Extract and review reference frames first.';return}
+ button.disabled=true;status.textContent='Saving current shot assignments, then building prompts…';
+ try{
+  const payload={shots:currentReferenceShots.map(s=>({analysis_id:currentReferenceAnalysis.analysis_id,frame_filename:s.filename,timestamp_seconds:s.timestamp_seconds,title:s.title,duration_seconds:s.duration_seconds,camera_direction:s.camera_direction,visual_notes:s.visual_notes,generation_prompt:s.generation_prompt,character_id:s.character_id||null}))};
+  const saved=await studioApi('/studio/reference-videos/'+encodeURIComponent(currentReferenceMediaId)+'/shot-map',{method:'POST',body:JSON.stringify(payload)});
+  window.currentReferenceShotMapId=saved.map_id;$('renderReferenceMapBtn').disabled=false;$('previewReferenceMapBtn').disabled=false;
+  const result=await studioApi('/studio/reference-videos/shot-maps/'+encodeURIComponent(saved.map_id)+'/build-prompts',{method:'POST'});
+  result.prompts.forEach((item,index)=>{if(currentReferenceShots[index])currentReferenceShots[index].generation_prompt=item.generation_prompt});
+  renderReferenceShotMap();status.textContent=result.prompt_count+' shot prompts assembled locally. '+result.execution_note;
+ }catch(e){status.textContent='Prompt assembly failed: '+e.message}
+ finally{button.disabled=false}
+};
+async function previewReferenceShot(index){
+ const status=$('shotPreviewStatus'+index),video=$('shotPreviewVideo'+index),button=document.querySelector('[data-preview-shot="'+index+'"]');
+ if(!currentReferenceMediaId||!currentReferenceAnalysis||!currentReferenceShots[index]){status.textContent='Extract reference frames first.';return}
+ if(button)button.disabled=true;video.style.display='none';status.textContent='Saving latest shot edits…';
+ try{
+  const payload={shots:currentReferenceShots.map(s=>({analysis_id:currentReferenceAnalysis.analysis_id,frame_filename:s.filename,timestamp_seconds:s.timestamp_seconds,title:s.title,duration_seconds:s.duration_seconds,camera_direction:s.camera_direction,visual_notes:s.visual_notes,generation_prompt:s.generation_prompt,character_id:s.character_id||null}))};
+  const saved=await studioApi('/studio/reference-videos/'+encodeURIComponent(currentReferenceMediaId)+'/shot-map',{method:'POST',body:JSON.stringify(payload)});
+  window.currentReferenceShotMapId=saved.map_id;
+  status.textContent='Rendering short 360p preview…';
+  const job=await studioApi('/studio/reference-videos/shot-maps/'+encodeURIComponent(saved.map_id)+'/shots/'+(index+1)+'/preview',{method:'POST',body:JSON.stringify({duration_seconds:2.5,width:360,height:640,crf:25})});
+  for(let attempt=0;attempt<90;attempt++){
+   await new Promise(resolve=>setTimeout(resolve,1000));
+   const state=await studioApi('/studio/renders/'+encodeURIComponent(job.render_id));
+   if(state.status==='completed'){
+    const response=await fetch(apiBase()+state.output_url,{headers:apiHeaders()});
+    if(!response.ok)throw new Error('Preview download failed (HTTP '+response.status+')');
+    const blob=await response.blob(),url=URL.createObjectURL(blob);
+    if(video.dataset.objectUrl)URL.revokeObjectURL(video.dataset.objectUrl);
+    video.dataset.objectUrl=url;video.src=url;video.style.display='block';
+    status.textContent='Preview ready · review the framing and camera movement before final render.';
+    return;
+   }
+   if(state.status==='failed')throw new Error(state.error||'Preview render failed');
+   status.textContent='Rendering preview… '+(attempt+1)+' sec';
+  }
+  status.textContent='Preview is still processing. Render ID: '+job.render_id;
+ }catch(e){status.textContent='Preview failed: '+e.message}
+ finally{if(button)button.disabled=false}
+}
+async function exportWanShotWorkflow(index){
+ const status=$('wanExportStatus'+index),button=document.querySelector('[data-export-shot="'+index+'"]');
+ if(!currentReferenceMediaId||!currentReferenceAnalysis||!currentReferenceShots[index]){if(status)status.textContent='Extract reference frames first.';return}
+ if(button)button.disabled=true;if(status)status.textContent='Saving latest shot edits…';
+ try{
+  const payload={shots:currentReferenceShots.map(s=>({analysis_id:currentReferenceAnalysis.analysis_id,frame_filename:s.filename,timestamp_seconds:s.timestamp_seconds,title:s.title,duration_seconds:s.duration_seconds,camera_direction:s.camera_direction,visual_notes:s.visual_notes,generation_prompt:s.generation_prompt,character_id:s.character_id||null}))};
+  const saved=await studioApi('/studio/reference-videos/'+encodeURIComponent(currentReferenceMediaId)+'/shot-map',{method:'POST',body:JSON.stringify(payload)});
+  window.currentReferenceShotMapId=saved.map_id;
+  if(status)status.textContent='Preparing editable ComfyUI workflow…';
+  const response=await fetch(apiBase()+'/api/v1/studio/reference-videos/shot-maps/'+encodeURIComponent(saved.map_id)+'/shots/'+(index+1)+'/export-wan-workflow',{method:'POST',headers:apiHeaders()});
+  if(!response.ok){const error=await response.json().catch(()=>({}));throw new Error(error.detail||'Workflow export failed (HTTP '+response.status+')')}
+  const blob=await response.blob(),url=URL.createObjectURL(blob),a=document.createElement('a');
+  const disposition=response.headers.get('Content-Disposition')||'',match=disposition.match(/filename="?([^";]+)"?/i);
+  a.href=url;a.download=match?match[1]:'goflow-wan-shot-'+(index+1)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  if(status)status.textContent='Workflow JSON downloaded. Import it into ComfyUI and run manually after readiness checks.';
+ }catch(e){if(status)status.textContent='Export failed: '+e.message}
+ finally{if(button)button.disabled=false}
+}
+$('saveReferenceMapBtn').onclick=async()=>{
+ if(!currentReferenceMediaId||!currentReferenceAnalysis||!currentReferenceShots.length)return;
+ const button=$('saveReferenceMapBtn');button.disabled=true;$('referenceAnalysisStatus').textContent='Saving editable shot map…';
+ try{
+  const payload={shots:currentReferenceShots.map(s=>({analysis_id:currentReferenceAnalysis.analysis_id,frame_filename:s.filename,timestamp_seconds:s.timestamp_seconds,title:s.title,duration_seconds:s.duration_seconds,camera_direction:s.camera_direction,visual_notes:s.visual_notes,generation_prompt:s.generation_prompt,character_id:s.character_id||null}))};
+  const saved=await studioApi('/studio/reference-videos/'+encodeURIComponent(currentReferenceMediaId)+'/shot-map',{method:'POST',body:JSON.stringify(payload)});
+  window.currentReferenceShotMapId=saved.map_id;$('buildShotPromptsBtn').disabled=false;$('previewReferenceMapBtn').disabled=false;$('renderReferenceMapBtn').disabled=false;$('referenceAnalysisStatus').textContent='Shot map saved · '+saved.map_id+' · '+saved.shots.length+' editable shots.';$('shotPromptStatus').textContent='Shot map ready. Assign characters, then build prompts.';
+ }catch(e){$('referenceAnalysisStatus').textContent='Could not save shot map: '+e.message}
+ finally{button.disabled=false}
+};
+async function renderReferenceShotMap(preview=false){
+ const button=preview?$('previewReferenceMapBtn'):$('renderReferenceMapBtn'),otherButton=preview?$('renderReferenceMapBtn'):$('previewReferenceMapBtn'),status=$('referenceRenderStatus');
+ if(!currentReferenceMediaId||!currentReferenceAnalysis||!currentReferenceShots.length){status.textContent='Extract reference frames first.';return}
+ button.disabled=true;otherButton.disabled=true;status.textContent=preview?'Saving edits before draft preview…':'Saving the latest shot edits…';
+ try{
+  const payload={shots:currentReferenceShots.map(s=>({analysis_id:currentReferenceAnalysis.analysis_id,frame_filename:s.filename,timestamp_seconds:s.timestamp_seconds,title:s.title,duration_seconds:s.duration_seconds,camera_direction:s.camera_direction,visual_notes:s.visual_notes,generation_prompt:s.generation_prompt,character_id:s.character_id||null}))};
+  const saved=await studioApi('/studio/reference-videos/'+encodeURIComponent(currentReferenceMediaId)+'/shot-map',{method:'POST',body:JSON.stringify(payload)});
+  window.currentReferenceShotMapId=saved.map_id;status.textContent=preview?'Queueing low-resolution sequence preview…':'Queueing local FFmpeg render…';
+  const shotAudioTracks=[
+   $('studioVoiceTrack').value?{media_id:$('studioVoiceTrack').value,start_seconds:0,volume:1,loop:false}:null,
+   $('studioAudioTrack').value?{media_id:$('studioAudioTrack').value,start_seconds:0,volume:0.18,loop:true}:null
+  ].filter(Boolean);
+  const job=await studioApi('/studio/reference-videos/shot-maps/'+encodeURIComponent(saved.map_id)+'/render',{method:'POST',body:JSON.stringify({width:preview?360:720,height:preview?640:1280,preset:'veryfast',crf:preview?25:22,audio_tracks:shotAudioTracks})});
+  status.textContent='Render '+job.render_id+' · '+job.status;
+  for(let attempt=0;attempt<180;attempt++){
+   await new Promise(resolve=>setTimeout(resolve,2000));
+   const state=await studioApi('/studio/renders/'+encodeURIComponent(job.render_id));
+   if(state.status==='completed'){
+    const response=await fetch(apiBase()+state.output_url,{headers:apiHeaders()});
+    if(!response.ok)throw new Error('Render completed but MP4 download failed (HTTP '+response.status+')');
+    const blob=await response.blob(),url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download='goflow-shot-map-'+(preview?'draft-':'')+saved.map_id.slice(0,8)+'.mp4';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+    status.textContent=(preview?'360p draft preview':'720p final MP4')+' rendered and downloaded · '+Number(state.result?.duration_seconds||0).toFixed(1)+' seconds. Still-image cinematic render, not generated motion.';
+    return;
+   }
+   if(state.status==='failed')throw new Error(state.error||'FFmpeg render failed');
+   status.textContent='Rendering locally… '+state.status+' · '+(attempt+1)*2+' sec';
+  }
+  status.textContent='Render is still running. Check the Studio render status later: '+job.render_id;
+ }catch(e){status.textContent='Local render failed: '+e.message}
+ finally{button.disabled=false;otherButton.disabled=false}
+}
+$('previewReferenceMapBtn').onclick=()=>renderReferenceShotMap(true);
+$('renderReferenceMapBtn').onclick=()=>renderReferenceShotMap(false);
+async function checkMotionReadiness(){
+ const status=$('motionReadinessStatus'),root=$('motionReadinessDetails'),btn=$('checkMotionReadiness');
+ btn.disabled=true;status.textContent='Checking local ComfyUI nodes and GPU…';root.innerHTML='';
+ try{
+  const data=await studioApi('/studio/comfy/wan-animate-readiness');
+  const devices=(data.devices||[]).map(d=>'<div class="item"><span>'+escapeHtml(d.name)+' · '+escapeHtml(d.type)+'</span><b>'+(d.vram_total_bytes?Math.round(d.vram_total_bytes/1073741824)+' GB VRAM':'VRAM unavailable')+'</b></div>').join('');
+  const missingModels=(data.missing_models||[]).map(name=>'<div class="item"><span>'+escapeHtml(name)+'</span><b>Missing</b></div>').join('');
+  root.innerHTML='<div class="item"><span>Required nodes</span><b>'+((data.available_nodes||[]).length)+' / '+((data.required_nodes||[]).length)+'</b></div><div class="item"><span>Missing nodes</span><b>'+escapeHtml((data.missing_nodes||[]).join(', ')||'None detected')+'</b></div>'+devices+'<div class="item"><span>Model files detected</span><b>'+((data.available_models||[]).length)+' / '+((data.required_models||[]).length)+'</b></div>'+missingModels;
+  status.textContent=data.ready_to_generate?'Engine reports ready; a real test is still required.':'Preflight complete. Generation is not enabled yet: '+(data.next_step||'verify local models and hardware.');
+ }catch(e){status.textContent='Readiness check failed: '+e.message}
+ finally{btn.disabled=false}
+}
+$('checkMotionReadiness').onclick=checkMotionReadiness;
+$('uploadMotionInputs').onclick=async()=>{
+ const imageFile=$('motionCharacterImage').files[0],videoFile=$('motionDrivingVideo').files[0],status=$('motionReadinessStatus'),btn=$('uploadMotionInputs');
+ if(!imageFile||!videoFile){status.textContent='Choose both a character photo and a reference video.';return}
+ if(videoFile.size>100*1024*1024){status.textContent='Reference video exceeds the 100 MB limit.';return}
+ btn.disabled=true;status.textContent='Uploading photo and reference video to local ComfyUI…';
+ try{
+  const imageForm=new FormData();imageForm.append('file',imageFile);
+  const videoForm=new FormData();videoForm.append('file',videoFile);
+  const [imageResult,videoResult,inspection]=await Promise.all([
+   studioApi('/studio/comfy/upload-image',{method:'POST',body:imageForm}),
+   studioApi('/studio/comfy/upload-video',{method:'POST',body:videoForm}),
+   studioApi('/studio/reference-videos/inspect',{method:'POST',body:videoForm})
+  ]);
+  currentReferenceMediaId=inspection.media_id;$('analyzeReferenceBtn').disabled=false;currentReferenceAnalysis=null;currentReferenceShots=[];renderReferenceShotMap();$('saveReferenceMapBtn').disabled=true;$('referenceAnalysisStatus').textContent='Reference video indexed. Extract frames to create your shot map.';status.textContent='Uploaded to local ComfyUI and indexed in goflow.ai. '+inspection.orientation+' · '+inspection.width+'×'+inspection.height+' · '+inspection.duration_seconds+'s · '+inspection.fps+' fps. Photo: '+(imageResult.image_ref||imageResult.name||'ready')+' · Video: '+(videoResult.video_ref||videoResult.name||'ready')+'. Metadata inspection complete; motion generation has not started.';
+ }catch(e){status.textContent='Upload failed: '+e.message}
+ finally{btn.disabled=false}
+};
+let localWorkflowForms=[],activeLocalWorkflow=null,activeLocalPromptId=null,localWorkflowPollTimer=null;
+function renderLocalWorkflowInputs(form){
+ const root=$('localWorkflowInputs');root.innerHTML='';
+ (form.inputs||[]).forEach(item=>{
+  const wrap=document.createElement('div');wrap.className='card';
+  const label=document.createElement('label');label.textContent=item.label||item.id;label.htmlFor='localwf-'+item.id;wrap.appendChild(label);
+  let input;
+  if(item.type==='textarea'){input=document.createElement('textarea');input.value=item.default??''}
+  else if(item.type==='select'){input=document.createElement('select');(item.options||[]).forEach(option=>{const o=document.createElement('option');o.value=String(option.value);o.textContent=option.label||String(option.value);input.appendChild(o)});input.value=String(item.default??'')}
+  else if(item.type==='toggle'){input=document.createElement('input');input.type='checkbox';input.checked=Boolean(item.default)}
+  else if(item.type==='image'||item.type==='video'){input=document.createElement('input');input.type='file';input.accept=item.type==='image'?'image/png,image/jpeg,image/webp':'video/mp4,video/webm,video/quicktime'}
+  else{input=document.createElement('input');input.type='number';if(item.min!==undefined)input.min=item.min;if(item.max!==undefined)input.max=item.max;if(item.step!==undefined)input.step=item.step;input.value=item.default??0}
+  input.id='localwf-'+item.id;input.dataset.workflowInput=item.id;input.dataset.workflowType=item.type;input.dataset.defaultType=typeof item.default;
+  if(item.required)input.required=true;
+  wrap.appendChild(input);
+  if(item.help){const help=document.createElement('p');help.className='muted';help.textContent=item.help;wrap.appendChild(help)}
+  root.appendChild(wrap);
+ });
+ $('runLocalWorkflow').disabled=!(form.inputs||[]).length;
+}
+async function refreshLocalWorkflows(){
+ const button=$('refreshLocalWorkflows');button.disabled=true;$('localWorkflowStatus').textContent='Checking backend and local ComfyUI…';
+ try{
+  const [status,data]=await Promise.all([studioApi('/studio/comfy/status'),studioApi('/studio/workflows')]);
+  const workflows=data.local_workflows||[];localWorkflowForms=workflows;
+  const select=$('localWorkflowSelect');select.innerHTML='<option value="">Choose an installed workflow</option>'+workflows.map(w=>'<option value="'+escapeHtml(w.id)+'">'+escapeHtml(w.name)+'</option>').join('');
+  $('localWorkflowStatus').textContent=(status.available?'ComfyUI connected':'ComfyUI unavailable: '+(status.error||'not reachable'))+' · '+workflows.length+' validated local workflow(s) found.';
+  $('localWorkflowHardware').textContent='Execution is local-only and depends on installed model weights, custom nodes and compatible hardware. The FLUX 3 Image Klein pack alone lists multi-gigabyte weights; your Intel Iris Xe laptop is not a practical target for these heavy diffusion workflows. Use a compatible local GPU workstation. No model download or cloud request is triggered here.';
+  if(!workflows.length)$('localWorkflowStatus').textContent+=' No runnable local API workflows are installed.';
+  $('localWorkflowDescription').textContent='Select a workflow to inspect its inputs and model requirements.';
+  $('localWorkflowModels').innerHTML='';$('localWorkflowInputs').innerHTML='';$('runLocalWorkflow').disabled=true;
+ }catch(e){$('localWorkflowStatus').textContent='Could not load local workflows: '+e.message}
+ finally{button.disabled=false}
+}
+$('refreshLocalWorkflows').onclick=refreshLocalWorkflows;
+$('localWorkflowSelect').onchange=async()=>{
+ const id=$('localWorkflowSelect').value;if(!id){activeLocalWorkflow=null;$('localWorkflowInputs').innerHTML='';return}
+ $('localWorkflowStatus').textContent='Loading workflow form…';$('runLocalWorkflow').disabled=true;
+ try{
+  const form=await studioApi('/studio/workflows/'+encodeURIComponent(id));activeLocalWorkflow=form;
+  $('localWorkflowDescription').textContent=form.summary||form.name;
+  $('localWorkflowModels').innerHTML='<p class="muted">Models: '+(form.models||[]).map(m=>escapeHtml(m.file||m.repo||'model')+' ('+escapeHtml(m.gb??'?')+' GB)').join(' · ')+'</p>';
+  renderLocalWorkflowInputs(form);$('localWorkflowStatus').textContent='Workflow manifest and API graph validated. This does not verify model files or guarantee the workflow will fit available RAM/VRAM.';
+ }catch(e){$('localWorkflowStatus').textContent='Could not load workflow: '+e.message}
+};
+async function runSelectedLocalWorkflow(){
+ if(!activeLocalWorkflow)return;
+ const button=$('runLocalWorkflow');button.disabled=true;$('localWorkflowJobStatus').textContent='Preparing local workflow inputs…';$('localWorkflowOutputs').innerHTML='';
+ try{
+  const values={};
+  for(const input of activeLocalWorkflow.inputs||[]){
+   const el=document.querySelector('[data-workflow-input="'+input.id+'"]');if(!el)continue;
+   let value;
+   if(input.type==='toggle')value=el.checked;
+   else if(input.type==='image'||input.type==='video'){
+    const file=el.files&&el.files[0];if(!file){if(input.required)throw new Error('Select a file for '+input.label);continue}
+    const form=new FormData();form.append('file',file);
+    const uploaded=await studioApi('/studio/comfy/upload-'+input.type,{method:'POST',body:form});
+    value=uploaded[input.type+'_ref'];
+   }else if(input.type==='number'||input.type==='slider'||input.type==='seed')value=Number(el.value);
+   else if(input.type==='select'&&typeof input.default==='number')value=Number(el.value);
+   else value=el.value;
+   if(input.required&&(value===undefined||value===null||value===''))throw new Error(input.label+' is required.');
+   if(value!==undefined&&value!==null&&value!=='')values[input.id]=value;
+  }
+  const result=await studioApi('/studio/workflows/'+encodeURIComponent(activeLocalWorkflow.id)+'/run',{method:'POST',body:JSON.stringify({values})});
+  activeLocalPromptId=result.prompt_id;$('refreshLocalJob').disabled=false;
+  $('localWorkflowJobStatus').textContent='Queued on local ComfyUI · prompt '+activeLocalPromptId+' · ₹0 goflow.ai inference charge (local hardware only).';
+  await pollLocalWorkflowJob();
+ }catch(e){$('localWorkflowJobStatus').textContent='Workflow submission failed: '+e.message}
+ finally{button.disabled=false}
+}
+async function pollLocalWorkflowJob(){
+ if(!activeLocalPromptId)return;
+ try{
+  const job=await studioApi('/studio/comfy/jobs/'+encodeURIComponent(activeLocalPromptId));
+  const state=job.status||'unknown';
+  $('localWorkflowJobStatus').textContent='ComfyUI job '+activeLocalPromptId+': '+state+'.';
+  if(job.imported_media&&job.imported_media.length){
+   $('localWorkflowOutputs').innerHTML='<h3>Imported outputs</h3>'+job.imported_media.map(item=>'<div class="item"><b>'+escapeHtml(item.filename)+'</b><span class="muted">'+escapeHtml(item.media_type)+' · '+Math.round(item.size_bytes/1024)+' KB</span></div>').join('');
+   await refreshStudioMedia();
+  }
+  if(state==='completed'||state==='processing_or_failed'&&job.execution_status&&job.execution_status.status_str==='error'){
+   if(state!=='completed')$('localWorkflowJobStatus').textContent+=' Check ComfyUI execution details for the failure.';
+   $('refreshLocalJob').disabled=false;return;
+  }
+  if(state==='queued_or_running'||state==='processing_or_failed')$('refreshLocalJob').disabled=false;
+ }catch(e){$('localWorkflowJobStatus').textContent='Could not read job status: '+e.message}
+}
+$('runLocalWorkflow').onclick=runSelectedLocalWorkflow;
+$('refreshLocalJob').onclick=pollLocalWorkflowJob;
+async function studioApi(path,options={}){const key=$('apiKey').value.trim();if(!key)throw new Error('Enter the backend API key in the Render a source video section first.');const headers={...apiHeaders(),...(options.headers||{})};if(options.body&&!(options.body instanceof FormData)&&!Object.keys(headers).some(name=>name.toLowerCase()==='content-type'))headers['Content-Type']='application/json';const response=await fetch(apiBase()+'/api/v1'+path,{...options,headers});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.detail||'Studio API request failed (HTTP '+response.status+')');return data}
+$('planStoryBtn').onclick=async()=>{const idea=$('script').value.trim()||$('title').value.trim();if(idea.length<8){$('storyPlanStatus').textContent='Add at least 8 characters of story idea in Project brief first.';return}const button=$('planStoryBtn');button.disabled=true;$('storyPlanStatus').textContent='Building editable story plan…';try{const ratio=$('ratio').value.startsWith('9:16')?'9:16':$('ratio').value.startsWith('16:9')?'16:9':'1:1';const plan=await studioApi('/story/plan',{method:'POST',body:JSON.stringify({idea,language:$('language').value,target_duration_seconds:Number($('duration').value)||55,aspect_ratio:ratio,genre:'mystery',tone:'cinematic',audience:'general',character_notes:$('character').value,location_notes:$('locations').value,visual_style:$('direction').value||'cinematic realism',scene_count:6})});scenes=plan.scenes.map((scene)=>({duration:Number(scene.duration_seconds)||6,camera:scene.camera_direction||'Cinematic camera movement',shot:'Medium',desc:scene.title+' — '+(scene.visual_description||scene.purpose||''),prompt:scene.image_prompt||scene.video_prompt||'',continuity:typeof scene.continuity==='string'?scene.continuity:JSON.stringify(scene.continuity||{}),voiceover:scene.voiceover||'',dialogue:scene.dialogue||'',videoPrompt:scene.video_prompt||'',sceneNumber:scene.scene_number}));renderScenes();save(true);$('generationSceneNumber').max=scenes.length;$('generationSceneNumber').value=1;$('storyPlanStatus').textContent='Plan received via '+(plan.engine||'story planner')+'. '+scenes.length+' editable scenes loaded. Creator review required; '+(plan.notice||'Review every scene before generation.');document.querySelector('[data-tab="storyboard"]').click()}catch(error){$('storyPlanStatus').textContent='Story planning failed: '+error.message}finally{button.disabled=false}};
+$('refreshProvidersBtn').onclick=async()=>{const button=$('refreshProvidersBtn');button.disabled=true;$('providerReadiness').textContent='Checking provider readiness…';try{const p=await studioApi('/studio/providers');$('providerReadiness').innerHTML='<div class="item"><span>Budget mode</span><b class="pill">'+escapeHtml(p.budget_mode)+'</b></div><div class="item"><span>Image generation</span><b class="pill">'+(p.image?.creates_media?'Media enabled':'Not connected · mock only')+'</b></div><div class="item"><span>Video generation</span><b class="pill">'+(p.video?.creates_media?'Media enabled':'Not connected · mock only')+'</b></div><div class="item"><span>Tamil voice</span><b class="pill">'+(p.voice?.available?'Local engine detected; Tamil model must be checked':'Not ready')+'</b></div><div class="item"><span>YouTube</span><b class="pill">'+(p.youtube?.configured?'OAuth file configured; authorization still required':'Not configured')+'</b></div>'}catch(error){$('providerReadiness').textContent='Provider check failed: '+error.message}finally{button.disabled=false}};
+$('submitGenerationBtn').onclick=async()=>{const index=Math.max(0,Number($('generationSceneNumber').value||1)-1),scene=scenes[index];if(!scene){$('generationStatus').textContent='Generate a storyboard and select a valid scene first.';return}const button=$('submitGenerationBtn');button.disabled=true;$('generationStatus').textContent='Submitting '+$('generationMediaType').value+' request…';try{const type=$('generationMediaType').value;const result=await studioApi('/generations',{method:'POST',body:JSON.stringify({media_type:type,request:{project_id:($('title').value||'goflow-project').slice(0,120),scene_id:'scene-'+(index+1),prompt:(scene.prompt||scene.desc||'Cinematic scene').slice(0,12000),aspect_ratio:$('ratio').value.startsWith('9:16')?'9:16':$('ratio').value.startsWith('16:9')?'16:9':'1:1',duration_seconds:Math.min(30,Math.max(1,Number(scene.duration)||5)),metadata:{scene_number:index+1,creator_review_required:true}}})});$('generationStatus').textContent='Request recorded · '+result.provider+' · status: '+result.status+'. '+(result.error||'Check status before using any asset.')+' Generation ID: '+result.generation_id}catch(error){$('generationStatus').textContent='Generation request failed: '+error.message}finally{button.disabled=false}};
+let sourcePreviewUrl=null,renderPreviewUrl=null,previewMode='storyboard';
+function setMediaPreview(url,mode){const video=$('mediaPreview');if(!url)return;video.src=url;video.classList.remove('hide');$('previewGrain').classList.add('hide');$('previewTitle').parentElement.classList.add('hide');previewMode=mode;$('showSourcePreview').classList.toggle('active',mode==='source');$('showRenderPreview').classList.toggle('active',mode==='render');$('previewMediaStatus').textContent=mode==='source'?'Local source video preview · not uploaded by previewing': 'Rendered MP4 preview · backend output';video.load()}
+function showStoryboardPreview(){const video=$('mediaPreview');video.pause();video.removeAttribute('src');video.load();video.classList.add('hide');$('previewGrain').classList.remove('hide');$('previewTitle').parentElement.classList.remove('hide');previewMode='storyboard';$('previewMediaStatus').textContent='Storyboard composition preview';$('showSourcePreview').classList.remove('active');$('showRenderPreview').classList.remove('active')}
+$('renderFile').addEventListener('change',()=>{const file=$('renderFile').files[0];if(!file)return;if(sourcePreviewUrl)URL.revokeObjectURL(sourcePreviewUrl);sourcePreviewUrl=URL.createObjectURL(file);$('showSourcePreview').disabled=false;setMediaPreview(sourcePreviewUrl,'source')});
+$('showSourcePreview').onclick=()=>sourcePreviewUrl&&setMediaPreview(sourcePreviewUrl,'source');
+$('showRenderPreview').onclick=()=>renderPreviewUrl&&setMediaPreview(renderPreviewUrl,'render');
+let uploadedMediaId=null,activeJobId=null,pollHandle=null,sourceDuration=null;function apiBase(){const configured=$('apiUrl').value.trim().replace(/\/$/,'');if(configured)return configured;const host=window.location.hostname;if(/-3000\.app\.github\.dev$/.test(host))return window.location.protocol+'//'+host.replace(/-3000(?=\.app\.github\.dev$)/,'-8000');return 'https://goflow-ai-2.onrender.com'}function apiHeaders(){return {'X-Goflow-Key':$('apiKey').value.trim()}}$('mapStoryboardCuts').onclick=()=>{if(!sourceDuration){$('renderStatus').textContent='Upload a source video with readable duration metadata first.';return}const total=scenes.reduce((sum,s)=>sum+(Number(s.duration)||0),0);if(!scenes.length){$('renderStatus').textContent='Add storyboard shots before mapping timings.';return}if(total>sourceDuration+0.05){$('renderStatus').textContent='Storyboard needs '+total.toFixed(1)+'s but source is only '+sourceDuration.toFixed(1)+'s. Reduce shot durations first.';return}let cursor=0;scenes.forEach(s=>{s.sourceIn=Number(cursor.toFixed(3));cursor+=Number(s.duration)||0;s.sourceOut=Number(cursor.toFixed(3))});renderVisualEditor();save(true);$('renderStatus').textContent='Mapped '+scenes.length+' storyboard shots to '+total.toFixed(1)+' seconds of source footage. Adjust In/Out points in the Visual editor timeline.'};$('uploadRenderBtn').onclick=async()=>{const file=$('renderFile').files[0];if(!file){$('renderStatus').textContent='Choose a source video first.';return}if(!$('apiKey').value.trim()){ $('renderStatus').textContent='Enter the media API key configured on your backend.';return}const button=$('uploadRenderBtn');button.disabled=true;$('renderStatus').textContent='Uploading source video…';$('renderOutput').innerHTML='';try{const form=new FormData();form.append('file',file);const response=await fetch(apiBase()+'/api/v1/media/upload',{method:'POST',headers:apiHeaders(),body:form});const data=await response.json();if(!response.ok)throw new Error(data.detail||'Upload failed');uploadedMediaId=data.id;sourceDuration=Number(data.duration_seconds)||null;$('startRenderBtn').disabled=false;$('mapStoryboardCuts').disabled=!sourceDuration;$('renderStatus').textContent='Uploaded: '+data.filename+' · '+Math.round(data.size_bytes/1024/1024*10)/10+' MB'+(sourceDuration?' · '+sourceDuration.toFixed(1)+' seconds':'')+'. Original preserved.'}catch(error){$('renderStatus').textContent='Upload error: '+error.message}finally{button.disabled=false}};$('startRenderBtn').onclick=async()=>{if(!uploadedMediaId)return;const button=$('startRenderBtn');button.disabled=true;$('renderStatus').textContent='Creating render job…';$('renderOutput').innerHTML='';try{const ratio=$('ratio').value.startsWith('9:16')?[1080,1920]:$('ratio').value.startsWith('16:9')?[1920,1080]:[1080,1080];const duration=$('renderDuration').value.trim();const body={media_id:uploadedMediaId,start_seconds:Number($('renderStart').value||0),output_width:ratio[0],output_height:ratio[1],preset:$('renderPreset').value};const hasMappedClips=scenes.length>0&&scenes.every(s=>Number.isFinite(Number(s.sourceIn))&&Number.isFinite(Number(s.sourceOut))&&s.sourceIn!==null&&s.sourceOut!==null&&Number(s.sourceOut)>Number(s.sourceIn));if(hasMappedClips){body.clips=scenes.map(s=>({start_seconds:Number(s.sourceIn),end_seconds:Number(s.sourceOut)}));delete body.start_seconds;delete body.duration_seconds}else if(duration)body.duration_seconds=Number(duration);const response=await fetch(apiBase()+'/api/v1/jobs/render',{method:'POST',headers:{...apiHeaders(),'Content-Type':'application/json'},body:JSON.stringify(body)});const data=await response.json();if(!response.ok)throw new Error(data.detail||'Could not create render job');activeJobId=data.job_id;$('renderStatus').textContent='Render queued · '+activeJobId;pollJob()}catch(error){$('renderStatus').textContent='Render error: '+error.message;button.disabled=false}};async function pollJob(){if(!activeJobId)return;try{const response=await fetch(apiBase()+'/api/v1/jobs/'+encodeURIComponent(activeJobId),{headers:apiHeaders()});const job=await response.json();if(!response.ok)throw new Error(job.detail||'Could not read job status');$('renderStatus').textContent='Render '+job.status+' · '+(job.progress||0)+'%';if(job.status==='completed'){const finishedJobId=activeJobId;$('renderStatus').textContent='Render complete · loading MP4 preview…';const fileResponse=await fetch(apiBase()+'/api/v1/jobs/'+encodeURIComponent(finishedJobId)+'/output',{headers:apiHeaders()});if(!fileResponse.ok)throw new Error('Render completed, but preview download failed: HTTP '+fileResponse.status);const blob=await fileResponse.blob();if(renderPreviewUrl)URL.revokeObjectURL(renderPreviewUrl);renderPreviewUrl=URL.createObjectURL(blob);$('showRenderPreview').disabled=false;$('renderOutput').innerHTML='<button class="btn primary" id="downloadRenderBtn">Download rendered MP4</button>';$('downloadRenderBtn').onclick=()=>{const a=document.createElement('a');a.href=renderPreviewUrl;a.download='goflow-'+finishedJobId.slice(0,8)+'.mp4';a.click()};setMediaPreview(renderPreviewUrl,'render');$('renderStatus').textContent='Render complete · MP4 ready to preview and download.';$('startRenderBtn').disabled=false;activeJobId=null;return}if(job.status==='failed'){$('renderStatus').textContent='Render failed: '+(job.error||'Unknown error');$('startRenderBtn').disabled=false;activeJobId=null;return}pollHandle=setTimeout(pollJob,2500)}catch(error){$('renderStatus').textContent='Status check failed: '+error.message;$('startRenderBtn').disabled=false;activeJobId=null}}$('healthBtn').onclick=async()=>{const base=apiBase();$('healthResult').textContent='Checking…';try{const r=await fetch(base+'/health',{method:'GET'});const t=await r.text();$('healthResult').textContent='HTTP '+r.status+' · '+t.slice(0,240)}catch(e){$('healthResult').textContent='Could not reach API from this browser. Check URL, CORS and service status.'}};
+$('tools').innerHTML=['FFmpeg','Whisper (word timestamps)','yt-dlp','Remotion','HyperFrames','Media QC worker'].map(n=>'<div class="item"><span>'+n+'</span><b class="pill">Not tested</b></div>').join('');
+try{const old=localStorage.getItem('goflow-project-v2')||localStorage.getItem('goflow-draft');if(old)load(JSON.parse(old));else{scenes=[{duration:6,camera:'Slow push-in',shot:'Medium',desc:'Opening shot',prompt:'',continuity:''}];renderScenes()}}catch(e){scenes=[];renderScenes()}
+let saveTimer;document.addEventListener('input',e=>{if(e.target.matches('input,textarea,select')&&!e.target.dataset.i){setStatus('UNSAVED CHANGES');clearTimeout(saveTimer);saveTimer=setTimeout(()=>save(true),900)}});
+</script><script>
+(() => {
+  const installButton = document.getElementById('installAppBtn');
+  let installPrompt = null;
+  window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();
+    installPrompt = event;
+    if (installButton) installButton.hidden = false;
+  });
+  if (installButton) installButton.addEventListener('click', async () => {
+    if (!installPrompt) {
+      alert('To install goflow.ai, open your browser menu and choose “Add to Home Screen” or “Install app”.');
+      return;
+    }
+    installPrompt.prompt();
+    await installPrompt.userChoice;
+    installPrompt = null;
+    installButton.hidden = true;
+  });
+  window.addEventListener('appinstalled', () => {
+    if (installButton) installButton.hidden = true;
+  });
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/service-worker.js').catch(error => {
+        console.warn('Offline app shell registration failed:', error);
+      });
+    });
+  }
+})();
+</script></body></html>
