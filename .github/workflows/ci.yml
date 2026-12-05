@@ -90,7 +90,7 @@ jobs:
         working-directory: backend
         run: |
           python -m compileall -q .
-          python -m unittest -v test_backend test_character_engine test_creator_studio_e2e test_generation_providers test_gpu_budget test_local_tts test_reference_analysis test_reference_shot_map test_reference_video test_story_engine test_studio_composer test_studio_routes test_wan_hardware test_wan_workflow_export test_wan_api_workflow test_workflow_registry
+          python -m unittest -v test_backend test_character_engine test_creator_studio_e2e test_generation_providers test_gpu_budget test_local_tts test_reference_analysis test_reference_shot_map test_reference_video test_story_engine test_studio_composer test_studio_routes test_wan_hardware test_wan_workflow_export test_wan_api_workflow test_workflow_registry test_supabase_auth
       - name: Start API and smoke-test endpoints
         working-directory: backend
         run: |
