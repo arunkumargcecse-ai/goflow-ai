@@ -199,7 +199,7 @@ def create_job(payload: JobCreate, user: dict = Depends(get_current_user)):
 @router.get("/jobs/{job_id}")
 def get_job(job_id: str, user: dict = Depends(get_current_user)):
     rows = _rows(_request("GET", "/rest/v1/vel_generation_jobs", user,
-        params={"select": "*", "id": f"eq.{job_id}", "limit": "1"}))
+        params={"select": "*", "id": f"eq.{quote(job_id, safe='')}", "limit": "1"}))
     if not rows:
         raise HTTPException(404, "Generation job not found.")
     return rows[0]
@@ -263,7 +263,7 @@ async def upload_media(
 def signed_media_url(asset_id: str, expires_in: int = Query(default=300, ge=60, le=3600),
                      user: dict = Depends(get_current_user)):
     rows = _rows(_request("GET", "/rest/v1/vel_media_assets", user,
-        params={"select": "bucket_id,object_key", "id": f"eq.{asset_id}", "limit": "1"}))
+        params={"select": "bucket_id,object_key", "id": f"eq.{quote(asset_id, safe='')}", "limit": "1"}))
     if not rows:
         raise HTTPException(404, "Media asset not found.")
     asset = rows[0]
