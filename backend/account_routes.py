@@ -104,6 +104,12 @@ class JobCreate(BaseModel):
     request_data: dict[str, Any] = Field(default_factory=dict)
 
 
+@router.get("/config")
+def account_config():
+    base, key = _config()
+    return {"supabase_url": base, "supabase_publishable_key": key}
+
+
 @router.get("/me")
 def account_me(user: dict = Depends(get_current_user)):
     return {"id": user["sub"], "email": user.get("email"), "role": user.get("role")}
