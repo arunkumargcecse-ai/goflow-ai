@@ -69,4 +69,6 @@ def get_current_user(
 ) -> dict[str, Any]:
     if credentials is None or credentials.scheme.lower() != "bearer":
         raise HTTPException(401, "Bearer authentication is required.")
-    return verify_access_token(credentials.credentials)
+    claims = verify_access_token(credentials.credentials)
+    # Keep the original bearer token request-scoped for RLS-protected Supabase calls.
+    return {**claims, "_access_token": credentials.credentials}
