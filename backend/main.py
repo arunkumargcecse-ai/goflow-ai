@@ -476,6 +476,8 @@ def job_output(job_id: str, _authorized: None = Depends(require_api_key)):
 # Studio story and generation orchestration (all routes require the API key).
 from studio_routes import router as studio_router
 from account_routes import router as account_router
+from studio_cloud_routes import router as studio_cloud_router
 
 app.include_router(studio_router, prefix="/api/v1", dependencies=[Depends(require_api_key)])
 app.include_router(account_router, prefix="/api/v1")
+app.include_router(studio_cloud_router, prefix="/api/v1")
