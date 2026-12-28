@@ -93,7 +93,7 @@ create index if not exists vel_studio_worker_jobs_claim_idx
   on public.vel_studio_worker_jobs (status, lease_expires_at, created_at)
   where status in ('queued','claimed','running');
 create unique index if not exists vel_studio_worker_jobs_provider_external_uidx
-  on public.vel_studio_worker_jobs (provider, external_job_id)
+  on public.vel_studio_worker_jobs (user_id, provider, external_job_id)
   where external_job_id is not null;
 
 create or replace function public.vel_studio_worker_jobs_touch_updated_at()
